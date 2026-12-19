@@ -1,0 +1,11 @@
+numpy==2.5.5
+scipy==1.18.1
+Shapely==2.2.0
+pyproj==3.8.0
+Pillow==13.0.0
+mapbox-vector-tile==2.3.0
+protobuf==7.37.1
+pyclipper==1.4.0
+pypinyin==0.55.0
+networkx==3.7
+requests==2.34.2

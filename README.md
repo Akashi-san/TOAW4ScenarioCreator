@@ -1,0 +1,50 @@
+# TOAW4 Atlas · 北京地图 v2
+
+这是可独立复算的北京地图项目。使用 baseline/ 中的 .gam、.mml 和 HTML 预览无需安装 Python。生成和修改地图需要 Python 3.12 与依赖，无需安装游戏。实际载入测试需要 TOAW IV。这里已完成地图与剧本 XML 拆装，其他地区的自动适配、战斗序列和事件的自动设计仍待开发。
+
+## 在新电脑开始
+
+打开本项目根目录，让 Codex 阅读 AGENTS.md 和本文件。可直接给它以下指令。
+
+> 先运行 python atlas.py verify。用 Python 3.12 建立项目虚拟环境，安装 requirements.txt，运行 python atlas.py reproduce --full。报告复现结果，日常修改只写入新版本。
+
+Windows PowerShell 示例
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe atlas.py verify
+.\.venv\Scripts\python.exe atlas.py reproduce --full
+```
+
+macOS 或 Linux
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python atlas.py verify
+.venv/bin/python atlas.py reproduce --full
+```
+
+依赖版本取自原 Windows 运行环境。其他平台如需更换依赖版本，先用 reproduce 比较结果。verify 只需标准库。安装依赖后重建无需联网。reproduce 检查输入及成品哈希、成对地图内容和重建的 MAP 节点，不要求跨系统 XML 换行或预览文件逐字节相同。build 生成修改版，默认从第一版格网开始，带 --full 从离线瓦片重建第一版。运行会更新 out/ 下的同名文件。
+
+## 文件
+
+- baseline/ 是原成品和历史说明。旧说明中的路径与运行方法仅供溯源，本项目以本文件为准。
+- inputs/ 是地形高程、边界、地名、底图瓦片、空白模板。gh0 含北京段，不能用于全国地名查询。数据来源和使用限制见 baseline/北京地图说明.md 与第二版说明。
+- src/mvt.py、make.py、prepare_v2.py、beijing_v2.py、map_export.py、preview_v2.py 依次处理地理数据、初版、校准、地图构建、双文件输出和预览。fetch.py 是原始下载脚本，不参与离线生成。
+- reference/terrain/ 保存两轮测试样本和研究成果。可选 Node 分析工具 terrain.cjs 依赖另外提供的历史剧本目录，绝对路径作为命令行参数传入。请在副本中做分析，因为它会刷新统计表。历史游戏剧本、游戏程序与手册不在项目内。
+- tools/toaw-gam-workflow.ps1 提供 extract、validate、build，使用时指定 -Project 目录及 -Gam 输入或 -Output 输出。可从 baseline 中的 GAM 重新提取。
+- SHA256SUMS 用于校验输入和固定成品。后续版本不要覆盖它们。
+
+## 多设备
+
+当前版本标签 beijing-v2.0。建议在 GitHub 新建空白私有仓库，在本项目根目录运行以下命令，将 OWNER 替换为账号名。
+
+```sh
+git remote add origin https://github.com/OWNER/TOAW4-Atlas.git
+git push -u origin main
+git push origin beijing-v2.0
+```
+
+另一台设备使用 git clone https://github.com/OWNER/TOAW4-Atlas.git 。开工前 git pull --ff-only，结束时提交并推送。在不同设备同时修改时用不同分支。ZIP 是一次性副本，解压后不包含 Git 历史。跨设备只同步已提交、推送的项目文件。

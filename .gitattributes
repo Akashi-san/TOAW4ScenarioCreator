@@ -1,0 +1,5 @@
+* text=auto eol=lf
+inputs/** -text
+baseline/** -text
+reference/** -text
+*.xlsx binary
