@@ -504,7 +504,8 @@ for line in (D / "routes.txt").read_text(encoding="utf-8-sig").splitlines():
             assert (
                 nx.shortest_path_length(g, u, v) <= nx.shortest_path_length(G, u, v) + 1
             ), (line, u, v)
-save_pair(gam, text)
+sources = json.loads((D.parent / 'sources.json').read_text('utf8'))
+save_pair(gam, text, sources=sources, meta_name='Germany 1985')
 
 records = []
 for i, (x, y) in enumerate(keys):

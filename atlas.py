@@ -61,6 +61,7 @@ def build(full):
         out.mkdir(exist_ok=True)
         for name in (STEM+'.gam',STEM+'.mml','北京地名索引 v2.csv','北京地图预览 v2.html'):
             shutil.copy2(work/name,out/name)
+        shutil.copytree(work/(STEM+' Meta'),out/(STEM+' Meta'),dirs_exist_ok=True)
         return rebuilt
 
 if __name__=='__main__':

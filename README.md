@@ -41,6 +41,16 @@ python3.12 -m venv .venv
 - tools/toaw-gam-workflow.ps1 提供 extract、validate、build，使用时指定 -Project 目录及 -Gam 输入或 -Output 输出。可从 baseline 中的 GAM 重新提取。
 - SHA256SUMS 用于校验输入和固定成品。后续版本不要覆盖它们。
 
+## 地图与剧本的来源归档
+
+每次保存 GAM 和 MML 时，在成品旁生成“项目名 Meta”目录。打开 `00 资料索引.html` 可以查阅本地文件，`00 来源清单.csv` 记录相对路径、说明、网址或本地出处、大小、SHA-256 和状态。交付成品时一并复制这个目录。网页源码用 .html.txt 保存，原始网页的样式与外链资源不一定能离线加载。
+
+北京自动归档仓库内的冻结输入和基础地图。德国的清单在 [sources.json](regions/germany1985/sources.json)。首次执行 `python atlas.py germany1985` 会在 `out/Germany-1985/Germany 1985 Meta/` 下载约 94 MB 的外部资料。已有同名目录可先复制到这里，校验通过的原件会复用。GitHub 同步代码和来源清单，第三方下载缓存保存在各设备本地。
+
+如只想离线复算，可在 PowerShell 设置 `$env:ATLAS_OFFLINE='1'`。使用 `Remove-Item Env:ATLAS_OFFLINE` 恢复下载。网络失败、原件变化或缓存不匹配会列为“待核对”，地图仍可生成。再次运行会重试。检查待核对行后再确认资料是否齐全。
+
+新增项目时，向 `save_pair(gam, text, sources=rows, meta_name="项目名")` 提供非空清单。每项用 path 指定归档内相对路径，title 写用途，local 为仓库内相对路径，url 为可公开记录的 HTTPS 地址。远程原件建议固定 sha256，可用首次归档的清单核对。不要记录临时签名地址或密钥。清单需由制作者在引用资料时维护，程序无法从成品反推出未登记的引用。
+
 ## 多设备协作
 
 [项目私有仓库](https://github.com/Akashi-san/TOAW4ScenarioCreator) 的默认分支为 main，首个固定版本为 beijing-v2.0。使用有仓库权限的 GitHub 账号在新设备上克隆一次。

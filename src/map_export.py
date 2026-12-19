@@ -19,6 +19,12 @@ def export_mml(gam):
     return mml
 
 
-def save_pair(gam, text):
+def save_pair(gam, text, *, sources, meta_name=None):
+    if __package__:
+        from .source_archive import archive
+    else:
+        from source_archive import archive
+    gam = Path(gam)
+    archive(gam.parent / ((meta_name or gam.stem)+' Meta'), sources)
     gam.write_text(text, encoding='utf-8-sig')
     return export_mml(gam)

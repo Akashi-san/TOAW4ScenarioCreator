@@ -215,7 +215,8 @@ for i in range(len(keys)):
   for q,j in enumerate(nb[i]):
    if (a[i,k]|a[i,kk])&(1<<q):assert j>=0 and (a[j,k]|a[j,kk])&(1<<((q+3)%6))
 assert city.difference(sh.union_all(sh.set_precision(hexes[idx],.00001))).area<.01
-save_pair(gam, text)
+from source_archive import beijing_sources
+save_pair(gam, text, sources=beijing_sources())
 with open('北京乡镇街道索引.csv','w',newline='',encoding='utf-8-sig') as f:
  w=csv.writer(f);w.writerow(['行政区划代码','区','名称','格X','格Y','参考经度WGS84','参考纬度WGS84','定位依据','距格心km','游戏内地名'])
  for row in sorted(audit):w.writerow(row+[label[row[3]*H+row[4]][2:]])

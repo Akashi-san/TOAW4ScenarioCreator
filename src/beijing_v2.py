@@ -273,7 +273,8 @@ assert all((old[i,43]&a[i,43])==old[i,43] for i in idx)
 river=net[22]|net[23]
 for x,y,u,v,expect in [(16,57,16,58,False),(18,57,19,58,False),(18,57,19,57,True),(19,57,19,58,True),(16,57,17,58,True),(17,58,16,58,True)]:
  assert (edge(x*H+y,u*H+v) in river)==expect
-save_pair(gam, text)
+from source_archive import beijing_sources
+save_pair(gam, text, sources=beijing_sources())
 for (k,h),stat in zip([(22,23),(31,32),(33,33)],stats):
  final=nx.Graph([(i,j) for i in idx for q,j in enumerate(nb[i]) if i<j and (a[i,k]|a[i,h])&(1<<q)])
  assert final.number_of_edges()==stat[2] and max(final.degree[i] for i in final if rim(i))<=2
