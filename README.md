@@ -1,6 +1,6 @@
-# TOAW4ScenarioCreator · 北京地图 v2
+# TOAW4ScenarioCreator · 
 
-这是可独立复算的北京地图项目。使用 baseline/ 中的 .gam、.mml 和 HTML 预览无需安装 Python。生成和修改地图需要 Python 3.12 与依赖，无需安装游戏。实际载入测试需要 TOAW IV。这里已完成地图与剧本 XML 拆装，其他地区的自动适配、战斗序列和事件的自动设计仍待开发。
+这是可独立复算的TOAW4地图项目。使用 baseline/ 中的 .gam、.mml 和 HTML 预览无需安装 Python。生成和修改地图需要 Python 3.12 与依赖，无需安装游戏。实际载入测试需要 TOAW IV。这里已完成地图与剧本 XML 拆装，其他地区的自动适配、战斗序列和事件的自动设计仍待开发。
 
 ## 在新电脑开始
 
