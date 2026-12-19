@@ -1,0 +1,111 @@
+# M = improved road, R = road, T = rail, F = river, L = major river
+# @ symbols are the only permitted border transitions on land networks.
+M Rhueden Northeim Goettingen Hann._Muenden Kassel Melsungen Kirchheim Niederaula Fulda Rhoen Bad_Brueckenau Hammelburg Werneck Biebelried Rothenburg
+M Diemelstadt Warburg Kassel Fritzlar
+M Kirchheim Alsfeld AlsfeldW
+M Kirchheim Bad_Hersfeld Obersuhl @Wartha Eisenach Sattelstaedt Gotha ErfurtS WeimarS JenaS Hermsdorf Gera Glauchau Karl-Marx-Stadt Pirna
+M Dessau Bitterfeld HalleE Schkeuditz Leuna Weissenfels Osterfeld Hermsdorf Triptis Schleiz @Hirschberg Gefrees Bayreuth Pegnitz Nuernberg
+M Halle HalleE Schkeuditz LeipzigN Naunhof Grimma Doebeln
+M Plauen Reichenbach Ebersbrunn Stollberg Karl-Marx-Stadt
+M Seligenstadt Aschaffenburg Wald Wuerzburg Biebelried Geiselwind Dechsendorf Erlangen Nuernberg
+M A73 Forchheim Erlangen Nuernberg
+M Hanau Gelnhausen Waechtersbach
+M Nuernberg Amberg
+R Hoexter Bad_Karlshafen Hofgeismar Kassel
+R Warburg Hofgeismar Hann._Muenden Witzenhausen Eschwege Sontra Bebra Bad_Hersfeld Huenfeld Fulda
+R Northeim Osterode Herzberg Bad_Sachsa
+R Goettingen Duderstadt @Worbis Worbis Leinefelde Muehlhausen Bad_Langensalza Gotha
+R Kassel Hessisch_Lichtenau Eschwege
+R Fritzlar Treysa Alsfeld Lauterbach Fulda Flieden Schluechtern Waechtersbach
+R Bad_Wildungen Fritzlar Melsungen Bebra
+R Fulda Gersfeld Bad_Neustadt
+R Fulda Hilders
+R Aschaffenburg Miltenberg Buchen
+R Wuerzburg Tauberbischofsheim
+R Wertheim Tauberbischofsheim Bad_Mergentheim
+R Aschaffenburg Lohr Gemuenden Karlstadt Wuerzburg Ochsenfurt
+R Gemuenden Hammelburg Bad_Kissingen Bad_Neustadt Mellrichstadt @Eussenhausen Meiningen Suhl
+R Bad_Neustadt Schweinfurt Hassfurt Eltmann Bamberg Forchheim
+R Schweinfurt Ebern Lichtenfels Coburg @Eisfeld Eisfeld Schleusingen Suhl Zella Oberhof Gotha
+R Bamberg Lichtenfels Coburg
+R Bamberg Bayreuth
+R Lichtenfels Kulmbach Gefrees Hof Naila Kronach Lichtenfels
+R Hof Selb Marktredwitz Weiden Regensburg
+R Bayreuth Kirchenlaibach Marktredwitz Schirnding @Schirnding Cheb
+R Weiden Waidhaus @Waidhaus Rozvadov Stribro Pilsen
+R Wuerzburg Kitzingen Neustadt_Aisch Nuernberg
+R Heiligenstadt Leinefelde Nordhausen Sangerhausen Eisleben Halle Merseburg Weissenfels Naumburg Jena Rudolstadt Saalfeld
+R Wernigerode Blankenburg Quedlinburg Aschersleben Bernburg Koethen Dessau Wittenberg
+R Quedlinburg Nordhausen Sondershausen Erfurt Arnstadt Ilmenau Schleusingen
+R Aschersleben Hettstedt Eisleben Querfurt Freyburg Naumburg
+R Sangerhausen Artern Soemmerda Erfurt Bad_Langensalza Eisenach Bad_Salzungen Meiningen Hildburghausen Eisfeld Sonneberg
+R Muehlhausen Schlotheim Ebeleben Sondershausen
+R Gotha Erfurt Weimar Apolda Naumburg
+R Weimar Rudolstadt
+R Ilmenau Bad_Blankenburg Saalfeld Poessneck Neustadt_Orla Triptis Weida Gera Zeitz Leipzig
+R Saalfeld Lobenstein Schleiz Plauen Greiz Gera
+R Halle Bitterfeld Wittenberg
+R Halle Schkeuditz Leipzig Wurzen Oschatz
+R Bitterfeld Delitzsch Leipzig Borna Altenburg Glauchau Zwickau Reichenbach Plauen Oelsnitz Brambach @Schoenberg Cheb
+R Torgau Eilenburg Leipzig Grimma Rochlitz Karl-Marx-Stadt Annaberg-Buchholz Oberwiesenthal @BoziDar Ostrov Karlovy_Vary
+R Altenburg Rochlitz
+R Zwickau Aue Annaberg-Buchholz
+R Cheb Sokolov Karlovy_Vary Ostrov Chomutov
+R Cheb Marianske_Lazne Plana Tachov Rozvadov
+R Karlovy_Vary Pilsen Hor_Tyn Domazlice
+
+T Einbeck Northeim Goettingen Eichenberg Eschwege Sontra Bebra Bad_Hersfeld Haune Huenfeld Fulda Flieden Gemuenden Karlstadt Wuerzburg
+T Diemelstadt Warburg Hofgeismar Kassel Hann._Muenden Eichenberg
+T Kassel Melsungen Bebra @Gerstungen Eisenach Froettstaedt Gotha Erfurt Weimar Apolda Saaleck Naumburg Weissenfels Grosskorbetha Merseburg Halle Koethen Dessau Wittenberg
+T Kassel Wabern Treysa Lollar
+T Fulda Lauterbach Alsfeld Lollar
+T Flieden Schluechtern Gelnhausen Hanau Aschaffenburg Lohr Gemuenden Schweinfurt Hassfurt Bamberg Forchheim Erlangen Nuernberg
+T Aschaffenburg Miltenberg Wertheim
+T Gemuenden Hammelburg Bad_Kissingen
+T Schweinfurt Bad_Neustadt Mellrichstadt
+T Schweinfurt Werneck Wuerzburg Kitzingen Neustadt_Aisch Nuernberg Hersbruck Pegnitz Bayreuth
+T Bad_Mergentheim Tauberbischofsheim Wuerzburg Ochsenfurt Steinach
+T Hersbruck Amberg Regensburg
+T Pegnitz Kirchenlaibach Marktredwitz Schirnding @Schirnding Cheb
+T Weiden Kirchenlaibach Bayreuth Kulmbach
+T Regensburg Weiden Marktredwitz Oberkotzau Hof @Gutenfuerst Plauen Reichenbach Werdau Altenburg Leipzig Bitterfeld Dessau
+T Hof Oberkotzau Kulmbach Lichtenfels Bamberg
+T Coburg Lichtenfels Kronach @Probstzella Saalfeld Rudolstadt Jena Camburg Saaleck
+T Hoexter Halte Northeim Herzberg Bad_Sachsa @Ellrich Nordhausen Sangerhausen Eisleben Halle Schkeuditz Leipzig Wurzen Oschatz
+T Nordhausen Wolkramshausen Leinefelde Heiligenstadt
+T Leinefelde Muehlhausen Bad_Langensalza Gotha
+T Bad_Langensalza Erfurt Soemmerda Artern Sangerhausen Hettstedt Aschersleben Bernburg Koethen
+T Wolkramshausen Sondershausen Erfurt Arnstadt Oberhof Zella Suhl Grimmenthal Hildburghausen Eisfeld Sonneberg
+T Arnstadt Ilmenau
+T Grimmenthal Meiningen Bad_Salzungen Eisenach
+T Zella Schmalkalden Bad_Salzungen
+T Grosskorbetha Leipzig Zeitz Gera Weida Plauen Oelsnitz Brambach @Vojtanov Cheb
+T Halle Bitterfeld Wittenberg
+T Halle Delitzsch Eilenburg Torgau
+T Eilenburg Leipzig Grimma Doebeln
+T Leipzig Borna Karl-Marx-Stadt
+T Weimar Grosschwabhausen Jena Stadtroda Gera Schmolln Glauchau Karl-Marx-Stadt Pirna
+T Werdau Zwickau Glauchau
+T Zwickau Aue Thalheim Karl-Marx-Stadt Annaberg-Buchholz
+T Saalfeld Poessneck Triptis Weida
+T Cheb Sokolov Karlovy_Vary Ostrov Chomutov
+T Cheb Marianske_Lazne Plana Stribro Pilsen
+
+# Hydrography follows valley centres. Join tributaries at a shared waypoint.
+L Kulmbach Lichtenfels Bamberg Hassfurt Schweinfurt 10.16,49.91 10.19,49.81 Kitzingen Ochsenfurt 9.96,49.67 Wuerzburg Karlstadt Gemuenden Lohr 9.57,49.85 Wertheim Miltenberg Aschaffenburg Seligenstadt
+F Nuernberg Erlangen Forchheim Bamberg
+F 10.57,50.32 Bad_Neustadt Bad_Kissingen Hammelburg Gemuenden
+F Bad_Mergentheim Tauberbischofsheim Wertheim
+F Gersfeld Fulda Bad_Hersfeld Bebra Melsungen Kassel Hann._Muenden Bad_Karlshafen Hoexter
+F Eisfeld Hildburghausen Meiningen 10.31,50.72 Bad_Salzungen Gerstungen 10.23,51.05 Wanfried Eschwege Witzenhausen Hann._Muenden
+F Heiligenstadt Friedland Goettingen Northeim Einbeck
+F Bad_Wildungen Fritzlar 9.44,51.18 Kassel
+F 11.82,50.12 Hof Hirschberg 11.71,50.53 11.69,50.61 Saalfeld Rudolstadt Jena Camburg Naumburg Weissenfels Merseburg Halle Bernburg 11.81,51.92
+F Muehlhausen Bad_Langensalza 10.97,51.14 Soemmerda Artern Nebra Freyburg Naumburg
+F Ilmenau Kranichfeld Weimar 11.62,51.08 Naumburg
+F Bad_Elster Plauen Greiz Gera Zeitz Leipzig Halle
+F Aue Zwickau Glauchau 12.75,51.17 Grimma Wurzen Eilenburg Bad_Dueben Bitterfeld Dessau
+F Karl-Marx-Stadt Rochlitz 12.75,51.17
+L 13.16,51.37 Torgau 12.89,51.68 Wittenberg Dessau 12.05,51.9
+F Cheb Sokolov Karlovy_Vary Ostrov Chomutov
+F 12.34,49.82 Weiden Regensburg

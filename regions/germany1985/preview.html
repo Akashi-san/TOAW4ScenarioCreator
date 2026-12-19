@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>德国中部 · 1985 | TOAW IV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae5d7;color:#202f2a;font:14px "Microsoft YaHei",sans-serif}main{display:flex;justify-content:center;align-items:flex-start;min-height:100vh}section{flex:1;overflow:auto;text-align:center;height:100vh}svg{max-height:99vh;width:100%;display:block}svg.big{width:1860px;max-height:none}aside{width:265px;padding:28px 22px;background:#fcfaf2;min-height:100vh;border-left:1px solid #c4c2b6}h1{font-size:28px;margin:7px 0 0;letter-spacing:2px}small{font:bold 11px monospace;color:#805232;letter-spacing:1px}p{line-height:1.7;font-size:13px;color:#51615b}hr{border:0;border-top:1px solid #d5d6c9;margin:16px 0}label{display:flex;align-items:center;cursor:pointer;gap:10px;margin:10px 0}input{accent-color:#345f51}i{display:inline-block;width:28px;border-bottom:3px solid}button{padding:8px 15px;border-radius:4px;border:1px solid #546855;background:transparent;color:#294534;cursor:pointer}#info{min-height:93px;line-height:1.8}#info b{font-size:16px}#info span{font-size:12px;color:#815a3d}polygon.hit:hover{stroke:#0a4841;stroke-width:4;fill:#fff5}svg text{pointer-events:none}footer{color:#6b7066;font-size:12px;line-height:1.7}
+@media(max-width:780px){main{display:block}aside{width:100%;min-height:0}section{height:auto}svg{min-width:780px}}
+</style>
+<main><section><svg xmlns="http://www.w3.org/2000/svg" viewBox="-96 -47 1380 1280"></svg></section>
+<aside><small>TOAW IV　/　CENTRAL GERMANY</small><h1>德国中部</h1><p>1985 年　·　15 km / hex<br>Kassel　 Leipzig　 Wuerzburg</p>
+<hr><div id="layers"></div><button id="zoom">放大地图</button><hr>
+<div id="info">悬停或点选六角格，查看地名、地形和所属辖区。</div><hr>
+<footer>浅黄为农田，浅绿为疏林，深绿为森林。山形表示丘陵和山地。<br><br>东德以专区代替州。边界和线路按格概化。预览颜色及文字排布仅供对照。</footer></aside></main>
+<script>
+const data=__DATA__,svg=document.querySelector('svg'),groups={},r=36,h=r*Math.sqrt(3),dx=1.5*r;
+const xy=i=>[dx*data[i][0],h*(data[i][1]+(1-data[i][0]%2)*.5)];
+function node(g,n,attrs,s){let e=document.createElementNS(svg.namespaceURI,n);for(let k in attrs)e.setAttribute(k,attrs[k]);if(s)e.textContent=s;g.appendChild(e);return e}
+const opts={front:['国界 · 含两德边境','#8b2946'],state:['州界 / 专区界','#974e50'],high:['高级公路','#b43715'],road:['普通公路','#a36a3c'],rail:['铁路','#262731'],river:['河流','#2079a0'],names:['地名 / 山峰','#212921'],city:['城市 / 机场','#754327'],grid:['六角格','#afac96']};
+for(let k of ['land','grid','river','road','high','rail','state','front','city','names','hit'])groups[k]=node(svg,'g',{});
+for(let k in opts){let l=document.createElement('label');l.innerHTML='<input type="checkbox" checked><i style="border-color:'+opts[k][1]+';border-style:'+(k=='state'?'dashed':'solid')+';border-width:0 0 3px"></i>'+opts[k][0];l.firstChild.onchange=e=>groups[k].style.display=e.target.checked?'':'none';document.querySelector('#layers').appendChild(l)}
+function line(k,x,y,X,Y,w,c,dash='none'){node(groups[k],'line',{x1:x,y1:y,x2:X,y2:Y,stroke:c||opts[k][1],'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'})}
+const codes={W:'西德',E:'东德',C:'捷克斯洛伐克'},areas={NW:'Nordrhein-Westfalen',HE:'Hessen',BY:'Bayern',BW:'Baden-Wuerttemberg',NI:'Niedersachsen'},names=[];
+data.forEach(([u,v,c,z,name,b,ns,alt,gate],i)=>{
+ const [x,y]=xy(i),pt=q=>[x+r*Math.cos((q-2)*Math.PI/3),y+r*Math.sin((q-2)*Math.PI/3)],points=[0,1,2,3,4,5].map(pt).join(' ');
+ let fill=b[15]?'#c59b83':b[14]?'#dbc2a3':b[27]?'#83a587':b[28]?'#afc59d':b[12]?'#e8dcae':'#e0d4b5';
+ node(groups.land,'polygon',{points,fill,stroke:fill});
+ node(groups.grid,'polygon',{points,fill:'none',stroke:'#4d543e55','stroke-width':.8});
+ if(b[5]||b[6])for(let t of [-9,8])node(groups.land,'path',{d:'M'+(x+t-8)+' '+(y+5)+' l8 -'+(b[6]?15:8)+' 8 '+(b[6]?15:8),stroke:'#41553c77',fill:'none','stroke-width':2});
+ ns.forEach((j,q)=>{
+ if(j<0)return;
+ const [X,Y]=xy(j),m=(x+X)/2,n=(y+Y)/2,has=k=>b[k]&(1<<q);
+ if(has(43)&&i<j){const major=c!==data[j][2];line(major?'front':'state',...pt(q),...pt(q+1),major?4.5:2.8)}
+ if(has(22)||has(23)){
+ let side=(i<j?-1:1)*7/h;
+ node(groups.river,'path',{d:'M'+x+' '+y+' Q'+((x+m)/2+side*(y-Y))+' '+((y+n)/2+side*(X-x))+' '+(m+side*(y-Y))+' '+(n+side*(X-x)),fill:'none',stroke:opts.river[1],'stroke-width':has(23)?6:3.8,'stroke-linecap':'round'});
+ }
+ if(has(31)||has(32)){let k=has(31)?'road':'high';line(k,x,y,m,n,k=='high'?5:2.7);if(k=='high')line(k,x,y,m,n,1.5,'#ffe6b2')}
+ if(has(33)&&i<j){let a=6*(y-Y)/h,d=6*(X-x)/h;for(let [w,pattern] of [[2.1,'none'],[5,'1 6']])node(groups.rail,'path',{d:'M'+x+' '+y+' q'+((X-x)/2+1.6*a)+' '+((Y-y)/2+1.6*d)+' '+(X-x)+' '+(Y-y),fill:'none',stroke:opts.rail[1],'stroke-width':w,'stroke-dasharray':pattern})}
+ });
+ if(b[15]||b[14])node(groups.city,'circle',{cx:x,cy:y,r:b[15]?8:5,stroke:'#fff5d8','stroke-width':2,fill:'#63382b'});
+ if(b[38]&2)node(groups.city,'text',{x:x+8,y:y+1,'font-size':20,fill:'#273943'},'✈');
+ if(b[38]&4)node(groups.city,'path',{d:'M'+(x-7)+' '+y+'l7 -12 7 12z',fill:'#313b30'});
+ if(name)names.push({x,y,name:name.slice(2),size:name[1]==1?21:name[1]==0?17:14});
+ const hit=node(groups.hit,'polygon',{points,fill:'transparent',class:'hit'});
+ const fields={5:'丘陵',6:'山地',12:'农田',14:'城镇',15:'密集城区',22:'河流',23:'大河',27:'森林',28:'疏林',31:'公路',32:'高级公路',33:'铁路'};
+ hit.onpointerenter=hit.onclick=()=>document.querySelector('#info').innerHTML='<b>'+(name.slice(2)||'('+u+', '+v+')')+'</b>　'+(name?u+', '+v:'')+'<br><span>'+codes[c]+' / '+(areas[z]||z)+'</span><br>'+Object.keys(fields).filter(k=>b[k]).map(k=>fields[k]).concat(b[38]&2?['机场']:[],b[38]&4?['山峰']:[]).join(' · ')+'<br>平均海拔约 '+alt+' m'+(gate?'<br>跨境通道 '+gate:'');
+});
+const used=[],ctx=document.createElement('canvas').getContext('2d');
+for(let {x,y,name,size} of names.sort((a,b)=>b.size-a.size)){
+ ctx.font='bold '+size+'px Arial';let w=ctx.measureText(name).width+6;
+ let pos=[[0,19],[0,-16],[0,25],[0,-24],[w/2+7,4],[-w/2-7,4],[10,-14],[-10,18]].map(([a,b])=>[x+a,y+b,w,size]);
+ let [X,Y]=pos.find(([X,Y])=>used.every(([u,v,t,s])=>Math.abs(X-u)>(w+t)/2||Math.abs(Y-v)>(size+s)/2+1))||pos[0];used.push([X,Y,w,size]);
+ node(groups.names,'text',{x:X,y:Y,'text-anchor':'middle','paint-order':'stroke',stroke:'#f7f0d9','stroke-width':4,'stroke-linejoin':'round',fill:size>20?'#122a24':'#272b23','font-family':'Arial','font-weight':700,'font-size':size},name);
+}
+document.querySelector('#zoom').onclick=e=>e.target.textContent=svg.classList.toggle('big')?'适合窗口':'放大地图';
+</script></html>

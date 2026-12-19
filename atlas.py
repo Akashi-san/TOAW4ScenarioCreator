@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent
 BASE = ROOT / 'baseline'
 STEM = 'Beijing 2.5km v2'
 
-def check(directory):
-    gam, mml = [ET.parse(directory / (STEM + ext)).getroot() for ext in ('.gam', '.mml')]
+def check(directory, stem=STEM):
+    gam, mml = [ET.parse(directory / (stem + ext)).getroot() for ext in ('.gam', '.mml')]
     if [e.tag for e in mml] != ['MAP'] or mml.tag != 'GAME':
         raise ValueError('MML must contain only GAME/MAP')
     def canonical(root):
@@ -65,11 +65,17 @@ def build(full):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['verify','build','reproduce'])
+    parser.add_argument('action',choices=['verify','build','reproduce','germany1985'])
     parser.add_argument('--full',action='store_true',help='rebuild the v1 source map first')
     args=parser.parse_args()
     if args.action=='verify':
         verify()
+    elif args.action=='germany1985':
+        if not __debug__:
+            raise SystemExit('Run without -O to enable map validation.')
+        script=ROOT/'regions'/'germany1985'/'build.py'
+        subprocess.run([sys.executable,'-X','utf8',str(script)],check=True)
+        check(ROOT/'out'/'Germany-1985','Germany 1985 15km')
     elif args.action=='build':
         build(args.full)
     else:

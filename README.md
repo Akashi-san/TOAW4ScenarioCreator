@@ -1,4 +1,10 @@
-# TOAW4ScenarioCreator · 北京地图 v2
+# TOAW4ScenarioCreator · TOAW IV 地图
+
+## 德国中部 1985
+
+[成品及史料说明](releases/Germany-1985/)覆盖卡塞尔、莱比锡和维尔茨堡周边。按下文安装依赖后，在仓库根目录执行 `python atlas.py germany1985`，得到 `out/Germany-1985/` 下的 GAM、同名 MML 和离线分层预览。修改 [地区配置与流程](regions/germany1985/) 后可单独重建。默认 build 和 reproduce 仍用于北京。
+
+## 北京地图 v2
 
 这是可独立复算的北京地图项目。使用 baseline/ 中的 .gam、.mml 和 HTML 预览无需安装 Python。生成和修改地图需要 Python 3.12 与依赖，无需安装游戏。实际载入测试需要 TOAW IV。这里已完成地图与剧本 XML 拆装，其他地区的自动适配、战斗序列和事件的自动设计仍待开发。
 
