@@ -1,4 +1,4 @@
-# TOAW4 Atlas · 北京地图 v2
+# TOAW4ScenarioCreator · 北京地图 v2
 
 这是可独立复算的北京地图项目。使用 baseline/ 中的 .gam、.mml 和 HTML 预览无需安装 Python。生成和修改地图需要 Python 3.12 与依赖，无需安装游戏。实际载入测试需要 TOAW IV。这里已完成地图与剧本 XML 拆装，其他地区的自动适配、战斗序列和事件的自动设计仍待开发。
 
@@ -37,14 +37,15 @@ python3.12 -m venv .venv
 - tools/toaw-gam-workflow.ps1 提供 extract、validate、build，使用时指定 -Project 目录及 -Gam 输入或 -Output 输出。可从 baseline 中的 GAM 重新提取。
 - SHA256SUMS 用于校验输入和固定成品。后续版本不要覆盖它们。
 
-## 多设备
+## 多设备协作
 
-当前版本标签 beijing-v2.0。建议在 GitHub 新建空白私有仓库，在本项目根目录运行以下命令，将 OWNER 替换为账号名。
+[项目私有仓库](https://github.com/Akashi-san/TOAW4ScenarioCreator) 的默认分支为 main，首个固定版本为 beijing-v2.0。使用有仓库权限的 GitHub 账号在新设备上克隆一次。
 
 ```sh
-git remote add origin https://github.com/OWNER/TOAW4-Atlas.git
-git push -u origin main
-git push origin beijing-v2.0
+git clone https://github.com/Akashi-san/TOAW4ScenarioCreator.git
+cd TOAW4ScenarioCreator
 ```
 
-另一台设备使用 git clone https://github.com/OWNER/TOAW4-Atlas.git 。开工前 git pull --ff-only，结束时提交并推送。在不同设备同时修改时用不同分支。ZIP 是一次性副本，解压后不包含 Git 历史。跨设备只同步已提交、推送的项目文件。
+在 Codex 中打开克隆的目录，先读 AGENTS.md。按上面的说明安装依赖并验证。每次开始前在干净的 main 分支运行 git pull --ff-only。完成后检查 git status 和 git diff，提交希望同步的文件并执行 git push。并行修改时使用不同分支。out/ 为临时输出，验收后的成品请另存至 releases/ 下的新版本目录并提交。
+
+其他设备只能拉取已推送的文件，聊天记录和虚拟环境不随仓库同步。原始 ZIP 的说明保留了创建仓库之前的示例地址，以本页为准。
