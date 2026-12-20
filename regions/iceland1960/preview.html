@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>冰岛 1960 · TOAW IV</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#102f40;color:#eff5e8;font:15px/1.6 system-ui}header,footer{display:flex;gap:12px;align-items:center;padding:10px 3%;flex-wrap:wrap}header{border-bottom:1px solid #456775}button,select,a{background:#1a4659;border:1px solid #588491;padding:6px 13px;font:inherit;border-radius:5px;color:inherit;cursor:pointer;text-decoration:none}a{margin-left:auto}main{height:calc(100vh - 136px);overflow:auto;position:relative;background:#0a2533}img{width:100%;display:block;cursor:crosshair}footer{color:#b9d8df}b{color:#ffce81}#mark{position:absolute;width:24px;height:24px;border:3px solid #ffb354;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 2px #102f40}</style>
+<header><strong>冰岛 1960</strong><select id="places"><option value="">定位地名</option></select><button id="whole">全图</button><button id="plus">＋</button><button id="minus">−</button><a href="Iceland 1960 Meta/00 资料索引.html">来源资料 ↗</a></header>
+<main><img alt="冰岛全岛地形与交通" src="data:image/png;base64,__PNG__"><div id="mark" hidden></div></main>
+<footer id="info">移动鼠标查看格子，单击锁定。再次单击解锁。海拔为现代地形采样值。</footer>
+<script>
+const data=__DATA__, area=document.querySelector('main'), im=document.querySelector('img'), pick=document.querySelector('select'), ring=document.querySelector('#mark'), panel=document.querySelector('footer')
+let scale=1,locked=-1
+const types={Ocean:'深水',Shallows:'浅水',Town:'城镇',Ice:'冰盖',Alpine:'高山',Mountains:'山地',Hills:'丘陵',Sand:'沙地',Barren:'荒地',Lowland:'开阔地'}
+data.map((d,i)=>[d[0],i]).filter(d=>d[0]).sort().forEach(([t,i])=>pick.add(new Option(t,i)))
+function position(i){let x=Math.floor(i/85);return [(720+(x-69)*10.4*Math.sqrt(3)/2)*im.width/1440,(139+(i%85-x%2*.5)*10.4)*im.width/1440]}
+function show(i){
+ if(i<0||!data[i])return
+ const [label,kind,h,w,n,f,r,v]=data[i],x=Math.floor(i/85),y=i%85
+ panel.textContent=[label,'('+x+', '+y+')',types[kind],h===null?'':h+' m',f&1?'锚地':'',f&2?'机场':'',f&4?'山峰':'',r?'公路':'',v?'河流':'',n+'° N',-w+'° W'].filter(Boolean).join('　·　')
+ const [a,b]=position(i);ring.hidden=false;ring.style.left=a+'px';ring.style.top=b+'px'
+}
+function zoom(s){scale=Math.max(1,Math.min(s,6));im.style.width=scale*100+'%';if(locked>=0){show(locked);ring.scrollIntoView({block:'center',inline:'center'})}}
+pick.onchange=()=>{if(pick.value!==''){locked=+pick.value;zoom(Math.max(scale,2.5))}}
+document.querySelector('#plus').onclick=()=>zoom(scale*1.4)
+document.querySelector('#minus').onclick=()=>zoom(scale/1.4)
+document.querySelector('#whole').onclick=()=>{locked=-1;pick.value='';ring.hidden=true;zoom(1);area.scrollTo(0,0)}
+function hit(e){let u=e.offsetX*1440/im.width,v=e.offsetY*1440/im.width,ix=Math.round((u-720)/(10.4*Math.sqrt(3)/2)+69),best=-1,dist=6.1
+for(let x=Math.max(ix-1,0);x<=Math.min(ix+1,138);x++){let y=Math.round((v-139)/10.4+x%2*.5);if(y<0||y>84)continue
+let i=x*85+y,[a,b]=position(i),d=Math.hypot(a-e.offsetX,b-e.offsetY)*1440/im.width;if(d<dist){dist=d;best=i}}return best}
+im.onmousemove=e=>{if(locked<0)show(hit(e))}
+im.onclick=e=>{locked=locked<0?hit(e):-1;show(locked)}
+window.onresize=()=>{if(locked>=0)show(locked)}
+</script></html>

@@ -2,6 +2,12 @@
 
 这是可独立复算的TOAW4地图项目。使用 baseline/ 中的 .gam、.mml 和 HTML 预览无需安装 Python。生成和修改地图需要 Python 3.12 与依赖，无需安装游戏。实际载入测试需要 TOAW IV。这里已完成地图与剧本 XML 拆装，其他地区的自动适配、战斗序列和事件的自动设计仍待开发。
 
+## 冰岛 1960
+
+[冰岛 1960 v01 成品](releases/Iceland-1960/v01/)对应标签 `iceland1960-v1.0`。该版保留原始地名配色，后续版本按 AGENTS.md 使用黄色港镇地名。SHA256SUMS 可核对交付文件。仓库保存来源清单，完整 Meta 原件另存于交付包。HTML 中的资料索引链接需要同目录的 Iceland 1960 Meta 文件夹。
+
+[全岛 5 km/hex 的资料与复算说明](regions/iceland1960/README.md)。恢复 Meta/data 到 out/IcelandInputs 后运行 `python atlas.py iceland1960`。可加 `--fetch` 下载缺项并校验。默认输出到 out/Iceland-1960。
+
 ## 德国中部 1985
 
 [成品及史料说明](releases/Germany-1985/)覆盖卡塞尔、莱比锡和维尔茨堡周边。按下文安装依赖后，在仓库根目录执行 `python atlas.py germany1985`，得到 `out/Germany-1985/` 下的 GAM、同名 MML 和离线分层预览。修改 [地区配置与流程](regions/germany1985/) 后可单独重建。默认 build 和 reproduce 仍用于北京。

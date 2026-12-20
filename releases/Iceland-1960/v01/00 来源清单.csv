@@ -1,0 +1,46 @@
+﻿相对路径,说明,原网址,本地输入,字节数,SHA-256（缺失时为预期值）,状态
+data/55-31.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/55/31.png,out/IcelandInputs/55-31.png,33573,4d2504cd33ef02491b2a5cbf94dd1add99d54fb16e36360d5ff91d8c791b4b3d,已校验
+data/55-32.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/55/32.png,out/IcelandInputs/55-32.png,55204,3d03ca1805aae64a2f31eb3b3da59228820a709f7370b181ff73597906720f8a,已校验
+data/55-33.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/55/33.png,out/IcelandInputs/55-33.png,37360,72f40cf683b6a11a9adc24908cdfb67e1abd9d4d4320ec1ee001868afcafc547,已校验
+data/55-34.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/55/34.png,out/IcelandInputs/55-34.png,38325,947a9dbf79554d1d5138a832f38dda8f82e54c2ea34a2e0e75dfa800d8a5cf15,已校验
+data/56-31.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/56/31.png,out/IcelandInputs/56-31.png,28330,ce88791cd15afc2cbd44d3d32e8ee04f533d0b9f8d95ff6b9bf04289ca88ba25,已校验
+data/56-32.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/56/32.png,out/IcelandInputs/56-32.png,58837,ab039f68bac741f7f4a681e28a028392f8609b498bfa17a49a6ba38cad06489a,已校验
+data/56-33.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/56/33.png,out/IcelandInputs/56-33.png,69918,669c235fb652fe4db69a9c9ce965f5a612c00c0fa4288dc1f27cb55962210638,已校验
+data/56-34.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/56/34.png,out/IcelandInputs/56-34.png,47935,4952b7b8c702e1eb4308516a89e976c05c2a4a3b23af9ec8164a93d7f7233d7d,已校验
+data/57-31.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/57/31.png,out/IcelandInputs/57-31.png,36149,80e1cc70917c9c836a497886b388372cc2a831488eb0676fb33fb1479e4816e2,已校验
+data/57-32.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/57/32.png,out/IcelandInputs/57-32.png,69355,7633bd5d6bc19c2bb44d8635132ff4f50114abbd01b43ba32b5613562d0aee1f,已校验
+data/57-33.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/57/33.png,out/IcelandInputs/57-33.png,64308,752b965bf84f07198f9ba78bd19d1f4dcf9a48a36f1f13772c1fe9a98b3db8de,已校验
+data/57-34.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/57/34.png,out/IcelandInputs/57-34.png,58601,fbd5adaf7f74078f05d27fc65e57f084527a072cec878c73886a77315c24bc1d,已校验
+data/58-31.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/58/31.png,out/IcelandInputs/58-31.png,33021,ae08e83dcca90db76e252b3fa0c92c4712e38d09592b32e8d29ea9cb49a0a8fc,已校验
+data/58-32.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/58/32.png,out/IcelandInputs/58-32.png,57808,8d823c89b1859a6c7277939dd6df58a9f1331996d44c838013f89dc8c381a16f,已校验
+data/58-33.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/58/33.png,out/IcelandInputs/58-33.png,72152,e3ef4115d06a88671023c968d20288638d89386c9b4fd973fb7e287413c1f0d4,已校验
+data/58-34.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/58/34.png,out/IcelandInputs/58-34.png,47469,a0f4b33cbe32891e0e327a5e0b87c47cf11388447803be1d58d1e7620ea1e548,已校验
+data/59-31.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/59/31.png,out/IcelandInputs/59-31.png,36196,9672b12d3d328aa6af12d794402a26c0d47984f422e88dcfe6d79a5cb9030de4,已校验
+data/59-32.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/59/32.png,out/IcelandInputs/59-32.png,38020,48498aaa99ebd4a87634ce768cbe2c2bb03637f74d422cc490d74be944a40fbc,已校验
+data/59-33.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/59/33.png,out/IcelandInputs/59-33.png,40299,c6fc263dbc164e632e4e3af762f5464fe8bfd680cf3c4f9c214a2eb112ec02e4,已校验
+data/59-34.png,AWS Terrarium 海拔与起伏,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/59/34.png,out/IcelandInputs/59-34.png,34055,3c0d8761fdd4975af26ccbb2f7270ca44a304b87ce2d77293db8dc64716221fa,已校验
+data/1959.jpg,1959 年干线、聚落与水系,https://www.mapsland.com/maps/europe/iceland/large-detailed-administrative-divisions-map-of-iceland-with-roads-and-cities-1959.jpg,out/IcelandInputs/1959.jpg,691192,272cf4c26cc24a838929504f63fbad3779e09de3c6d3e9f891f7df2bf8ff6ee9,已校验
+data/land.geojson,Natural Earth 海岸、冰盖及水系对照,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson,out/IcelandInputs/land.geojson,10157965,1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416,已校验
+data/glaciated_areas.geojson,Natural Earth 海岸、冰盖及水系对照,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_glaciated_areas.geojson,out/IcelandInputs/glaciated_areas.geojson,5876193,04fd2303d5f0ece2cf482af19d06731d745db9690501d7b0a2a4b7fe23a7726f,已校验
+data/lakes.geojson,Natural Earth 海岸、冰盖及水系对照,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson,out/IcelandInputs/lakes.geojson,5043554,2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9,已校验
+data/rivers_lake_centerlines.geojson,Natural Earth 海岸、冰盖及水系对照,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson,out/IcelandInputs/rivers_lake_centerlines.geojson,7307743,bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a,已校验
+data/roads.html.txt,冰岛公路局桥梁与路网史,https://www.vegagerdin.is/en/about-us/operation/history,out/IcelandInputs/roads.html.txt,159512,43929ba3e6803c7a5ef7a81fb563de32db48c13ddff85fb3c215f1e02d6ddacd,已校验
+data/bridges.html.txt,冰岛公路局桥梁与路网史,https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/hringnum-lokad-50-ar-fra-opnun-hringvegar,out/IcelandInputs/bridges.html.txt,207354,58566bfa6a279b29737ee02c8a616405e1c5023973979e2ed4e1d57deca9e01d,已校验
+data/akureyri.html.txt,机场历史,https://en.wikipedia.org/wiki/Akureyri_Airport,out/IcelandInputs/akureyri.html.txt,220442,eda338181dcf8df5031a399dcfabf8c71effcb28966c6541caff5fdeae763a3e,已校验
+data/IS.zip,GeoNames CC BY 4.0 地名和坐标,https://download.geonames.org/export/dump/IS.zip,out/IcelandInputs/IS.zip,469653,2ef9624d8e390e357aba09ddfa2d41cae57ffec4fdfabebdbc78bc200e324fc8,已校验
+data/egilsstadir.html.txt,机场历史,https://en.wikipedia.org/wiki/Egilssta%C3%B0ir_Airport,out/IcelandInputs/egilsstadir.html.txt,189181,01fd7b2906caceef8bfbd39d0a020aab5d83a502c02d576fa6849f3d6c35532e,已校验
+data/airports.pdf,机场历史,https://www.innanlandsflugvellir.is/media/1/atonskyrsla.pdf,out/IcelandInputs/airports.pdf,1776829,5ebcc6e3b4e1771a8abe8e72354a4be94d33e57ce0c10867f1c27f85e6a7b1f5,已校验
+project/inputs/blank.gam,地图构建与复算,,inputs/blank.gam,114468,1c46a0b1f8d7b6490ad4e82180ae98bd7a0fcf01e53cad9b31c15df9d7ca9dc9,已校验
+project/atlas.py,地图构建与复算,,atlas.py,4351,5bbeb21846ee4201ecd506fb038569401dd3d65ae75319cdb65bbecc74e371db,已校验
+project/requirements.txt,地图构建与复算,,requirements.txt,179,e70344d99fa7c2d7a40ae4b4e748152c36bd549801232536044f51e403d94f98,已校验
+project/src/map_export.py,地图构建与复算,,src/map_export.py,1026,9160c31b0c1410713cfe013d9967f920c0a7e6062767e2b22d29b0b2dee6bc2c,已校验
+project/src/source_archive.py,地图构建与复算,,src/source_archive.py,6006,53f73c123d34818c8acfca2b3f5627fb9a1ec31a04568383f630c31ff486962b,已校验
+project/reference/terrain/地形分析/地图编码说明.md,地图构建与复算,,reference/terrain/地形分析/地图编码说明.md,7000,90b8f88887f7147afc5b83b08c88747be08ec75f21c6cab29e4d3a190f21ae44,已校验
+project/regions/iceland1960/build.py,地图构建与复算,,regions/iceland1960/build.py,9455,60552d93bf7507a45b70984768a21bdfe6c6b460f240fa3df48ed866768c303f,已校验
+project/regions/iceland1960/fetch.py,地图构建与复算,,regions/iceland1960/fetch.py,2049,bb39f15cdb24bdf903bbc552302829319b5dc26e74cb0a71e05d9ce5f111125d,已校验
+project/regions/iceland1960/places.txt,地图构建与复算,,regions/iceland1960/places.txt,1736,a812301a1dcdb9690b9c5d54f04204ba9ae5c969d8ee5f7ca6d030116ce8b72b,已校验
+project/regions/iceland1960/preview.html,地图构建与复算,,regions/iceland1960/preview.html,3479,f4dbaa22384f24317a1e4a883b1be389c46633e550cfb00ae2954ec593f7684f,已校验
+project/regions/iceland1960/preview.py,地图构建与复算,,regions/iceland1960/preview.py,5235,b6b166e3b5ad873f8c7d2064bb1e6c5e3e45bd07b2305d103a41c9a6aee216a9,已校验
+project/regions/iceland1960/README.md,地图构建与复算,,regions/iceland1960/README.md,3722,ad6b36cf4418db86758ddf2dbf9fc0214aa7f8804ed4641f47b91f572bd11534,已校验
+project/regions/iceland1960/routes.txt,地图构建与复算,,regions/iceland1960/routes.txt,2660,7112eff60b7657672458e7ee2e5a962a5e22a25442a358fe9db75f4dabf4eb43,已校验
+project/regions/iceland1960/sha256.json,地图构建与复算,,regions/iceland1960/sha256.json,2680,6643405d50b26d4cd7af20d57c8c6fffd43487829157e9b7b99662e7ec69170e,已校验

@@ -66,11 +66,22 @@ def build(full):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['verify','build','reproduce','germany1985'])
+    parser.add_argument('action',choices=['verify','build','reproduce','germany1985','iceland1960'])
     parser.add_argument('--full',action='store_true',help='rebuild the v1 source map first')
+    parser.add_argument('--fetch',action='store_true',help='download missing Iceland inputs and verify hashes')
     args=parser.parse_args()
+    if args.fetch and args.action!='iceland1960':
+        parser.error('--fetch requires iceland1960')
     if args.action=='verify':
         verify()
+    elif args.action=='iceland1960':
+        if not __debug__:
+            raise SystemExit('Run without -O to enable map validation.')
+        if args.fetch:
+            from regions.iceland1960.fetch import main
+            main()
+        subprocess.run([sys.executable,'-X','utf8',str(ROOT/'regions/iceland1960/build.py')],check=True)
+        check(ROOT/'out'/'Iceland-1960','Iceland 1960 5km')
     elif args.action=='germany1985':
         if not __debug__:
             raise SystemExit('Run without -O to enable map validation.')
