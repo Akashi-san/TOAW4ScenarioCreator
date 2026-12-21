@@ -1,0 +1,70 @@
+﻿相对路径,说明,原网址,本地输入,字节数,SHA-256（缺失时为预期值）,状态
+data/55-31.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/55/31.png,out/IcelandInputs/55-31.png,33573,4d2504cd33ef02491b2a5cbf94dd1add99d54fb16e36360d5ff91d8c791b4b3d,已校验
+data/55-32.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/55/32.png,out/IcelandInputs/55-32.png,55204,3d03ca1805aae64a2f31eb3b3da59228820a709f7370b181ff73597906720f8a,已校验
+data/55-33.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/55/33.png,out/IcelandInputs/55-33.png,37360,72f40cf683b6a11a9adc24908cdfb67e1abd9d4d4320ec1ee001868afcafc547,已校验
+data/55-34.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/55/34.png,out/IcelandInputs/55-34.png,38325,947a9dbf79554d1d5138a832f38dda8f82e54c2ea34a2e0e75dfa800d8a5cf15,已校验
+data/56-31.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/56/31.png,out/IcelandInputs/56-31.png,28330,ce88791cd15afc2cbd44d3d32e8ee04f533d0b9f8d95ff6b9bf04289ca88ba25,已校验
+data/56-32.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/56/32.png,out/IcelandInputs/56-32.png,58837,ab039f68bac741f7f4a681e28a028392f8609b498bfa17a49a6ba38cad06489a,已校验
+data/56-33.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/56/33.png,out/IcelandInputs/56-33.png,69918,669c235fb652fe4db69a9c9ce965f5a612c00c0fa4288dc1f27cb55962210638,已校验
+data/56-34.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/56/34.png,out/IcelandInputs/56-34.png,47935,4952b7b8c702e1eb4308516a89e976c05c2a4a3b23af9ec8164a93d7f7233d7d,已校验
+data/57-31.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/57/31.png,out/IcelandInputs/57-31.png,36149,80e1cc70917c9c836a497886b388372cc2a831488eb0676fb33fb1479e4816e2,已校验
+data/57-32.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/57/32.png,out/IcelandInputs/57-32.png,69355,7633bd5d6bc19c2bb44d8635132ff4f50114abbd01b43ba32b5613562d0aee1f,已校验
+data/57-33.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/57/33.png,out/IcelandInputs/57-33.png,64308,752b965bf84f07198f9ba78bd19d1f4dcf9a48a36f1f13772c1fe9a98b3db8de,已校验
+data/57-34.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/57/34.png,out/IcelandInputs/57-34.png,58601,fbd5adaf7f74078f05d27fc65e57f084527a072cec878c73886a77315c24bc1d,已校验
+data/58-31.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/58/31.png,out/IcelandInputs/58-31.png,33021,ae08e83dcca90db76e252b3fa0c92c4712e38d09592b32e8d29ea9cb49a0a8fc,已校验
+data/58-32.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/58/32.png,out/IcelandInputs/58-32.png,57808,8d823c89b1859a6c7277939dd6df58a9f1331996d44c838013f89dc8c381a16f,已校验
+data/58-33.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/58/33.png,out/IcelandInputs/58-33.png,72152,e3ef4115d06a88671023c968d20288638d89386c9b4fd973fb7e287413c1f0d4,已校验
+data/58-34.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/58/34.png,out/IcelandInputs/58-34.png,47469,a0f4b33cbe32891e0e327a5e0b87c47cf11388447803be1d58d1e7620ea1e548,已校验
+data/59-31.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/59/31.png,out/IcelandInputs/59-31.png,36196,9672b12d3d328aa6af12d794402a26c0d47984f422e88dcfe6d79a5cb9030de4,已校验
+data/59-32.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/59/32.png,out/IcelandInputs/59-32.png,38020,48498aaa99ebd4a87634ce768cbe2c2bb03637f74d422cc490d74be944a40fbc,已校验
+data/59-33.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/59/33.png,out/IcelandInputs/59-33.png,40299,c6fc263dbc164e632e4e3af762f5464fe8bfd680cf3c4f9c214a2eb112ec02e4,已校验
+data/59-34.png,v01 地理与历史输入,https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/59/34.png,out/IcelandInputs/59-34.png,34055,3c0d8761fdd4975af26ccbb2f7270ca44a304b87ce2d77293db8dc64716221fa,已校验
+data/1959.jpg,v01 地理与历史输入,https://www.mapsland.com/maps/europe/iceland/large-detailed-administrative-divisions-map-of-iceland-with-roads-and-cities-1959.jpg,out/IcelandInputs/1959.jpg,691192,272cf4c26cc24a838929504f63fbad3779e09de3c6d3e9f891f7df2bf8ff6ee9,已校验
+data/land.geojson,v01 地理与历史输入,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson,out/IcelandInputs/land.geojson,10157965,1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416,已校验
+data/glaciated_areas.geojson,v01 地理与历史输入,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_glaciated_areas.geojson,out/IcelandInputs/glaciated_areas.geojson,5876193,04fd2303d5f0ece2cf482af19d06731d745db9690501d7b0a2a4b7fe23a7726f,已校验
+data/lakes.geojson,v01 地理与历史输入,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson,out/IcelandInputs/lakes.geojson,5043554,2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9,已校验
+data/rivers_lake_centerlines.geojson,v01 地理与历史输入,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson,out/IcelandInputs/rivers_lake_centerlines.geojson,7307743,bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a,已校验
+data/roads.html.txt,v01 地理与历史输入,https://www.vegagerdin.is/en/about-us/operation/history,out/IcelandInputs/roads.html.txt,159512,43929ba3e6803c7a5ef7a81fb563de32db48c13ddff85fb3c215f1e02d6ddacd,已校验
+data/bridges.html.txt,v01 地理与历史输入,https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/hringnum-lokad-50-ar-fra-opnun-hringvegar,out/IcelandInputs/bridges.html.txt,207354,58566bfa6a279b29737ee02c8a616405e1c5023973979e2ed4e1d57deca9e01d,已校验
+data/akureyri.html.txt,v01 地理与历史输入,https://en.wikipedia.org/wiki/Akureyri_Airport,out/IcelandInputs/akureyri.html.txt,220442,eda338181dcf8df5031a399dcfabf8c71effcb28966c6541caff5fdeae763a3e,已校验
+data/IS.zip,v01 地理与历史输入,https://download.geonames.org/export/dump/IS.zip,out/IcelandInputs/IS.zip,469653,2ef9624d8e390e357aba09ddfa2d41cae57ffec4fdfabebdbc78bc200e324fc8,已校验
+data/egilsstadir.html.txt,v01 地理与历史输入,https://en.wikipedia.org/wiki/Egilssta%C3%B0ir_Airport,out/IcelandInputs/egilsstadir.html.txt,189181,01fd7b2906caceef8bfbd39d0a020aab5d83a502c02d576fa6849f3d6c35532e,已校验
+data/airports.pdf,v01 地理与历史输入,https://www.innanlandsflugvellir.is/media/1/atonskyrsla.pdf,out/IcelandInputs/airports.pdf,1776829,5ebcc6e3b4e1771a8abe8e72354a4be94d33e57ce0c10867f1c27f85e6a7b1f5,已校验
+coast/habitats.html.txt,冰岛海岸生境、坡度与波浪暴露,https://www.natt.is/en/flora-funga/habitat-types/coastal-habitat-types,out/IcelandCoast/habitats.html.txt,183678,30a2f44b6c736f61f2240bef0d0426778c66b1e36f3857b5e3f306a1c7f91553,已校验
+coast/south.html.txt,南部海岸波浪与泥沙限制，仅参考自然条件,https://www.vegagerdin.is/en/the-transportation-system/sailing-and-harbour-matters/harbours/landeyjahofn,out/IcelandCoast/south.html.txt,134604,40f0b075b6cef4b43246d11fd1c58850a5b5a2917a3d62a4ecb6207b8114190b,已校验
+coast/coasts.pdf,冰岛海岸类型的区域差异,https://www.vliz.be/imisdocs/publications/31791.pdf,out/IcelandCoast/coasts.pdf,1080805,b0b345b3945a365878a4ebc818f777117c24b7f681e64c43be79957f1c246bde,已校验
+coast/west.pdf,西部布雷扎湾浅滩和岛屿,https://nsv.is/wp-content/uploads/2021/11/Code-of-Conduct-and-safety-around-Breidafjo%CC%88rdur-Bay.pdf,out/IcelandCoast/west.pdf,6594705,dcb1e8a1bcdd2e0d33d1dde4c139e82b1e32fc470649347389c7bdade66afb97,已校验
+project/atlas.py,固定底稿、规则与复算代码,,atlas.py,4938,5b63b143b0311542aacd578b9234d5ed59f318bc9750f46268bcee44f15a4f23,已校验
+project/AGENTS.md,固定底稿、规则与复算代码,,AGENTS.md,3632,e8fcd45b94634d9ea8f727d4f0d042d363feeb6d8334202e7c21114c3db3f078,已校验
+project/requirements.txt,固定底稿、规则与复算代码,,requirements.txt,179,e70344d99fa7c2d7a40ae4b4e748152c36bd549801232536044f51e403d94f98,已校验
+project/inputs/blank.gam,固定底稿、规则与复算代码,,inputs/blank.gam,114468,1c46a0b1f8d7b6490ad4e82180ae98bd7a0fcf01e53cad9b31c15df9d7ca9dc9,已校验
+project/reference/terrain/地形分析/地图编码说明.md,固定底稿、规则与复算代码,,reference/terrain/地形分析/地图编码说明.md,7000,90b8f88887f7147afc5b83b08c88747be08ec75f21c6cab29e4d3a190f21ae44,已校验
+project/tests/test_coast.py,固定底稿、规则与复算代码,,tests/test_coast.py,3563,9291ed7d06f4b656a8d8d9c0c095a1357a18f93512cf0d9f4dfebaea144ab9f5,已校验
+project/src/coast.py,固定底稿、规则与复算代码,,src/coast.py,3580,84cb73d602220d95964eb2476473ba544103d93b702626f0b84e8000433f5f61,已校验
+project/src/map_export.py,固定底稿、规则与复算代码,,src/map_export.py,1026,9160c31b0c1410713cfe013d9967f920c0a7e6062767e2b22d29b0b2dee6bc2c,已校验
+project/src/source_archive.py,固定底稿、规则与复算代码,,src/source_archive.py,6006,53f73c123d34818c8acfca2b3f5627fb9a1ec31a04568383f630c31ff486962b,已校验
+project/releases/Iceland-1960/v01/00 来源清单.csv,固定底稿、规则与复算代码,,releases/Iceland-1960/v01/00 来源清单.csv,9703,67496d87e3041cc7c2eaa04a85c7a229aa4ec515ed42a1ff81952466e008e74d,已校验
+project/releases/Iceland-1960/v01/Grid.csv,固定底稿、规则与复算代码,,releases/Iceland-1960/v01/Grid.csv,487155,5f9f65c3b53a51f8ee87bf6e32d73569cf9fdbbbc80f25ccd4fa6b130ef8e4cc,已校验
+project/releases/Iceland-1960/v01/Iceland 1960 5km.gam,固定底稿、规则与复算代码,,releases/Iceland-1960/v01/Iceland 1960 5km.gam,1486718,5e994b62674edf848288b954e6bac399b3e5040d15efb2b5650ef574551469b0,已校验
+project/releases/Iceland-1960/v01/Iceland 1960 5km.html,固定底稿、规则与复算代码,,releases/Iceland-1960/v01/Iceland 1960 5km.html,1043911,016b7b4054c789f2eb7374ad6de5fd0d10ad63a3001f2f17b8ed284fe09a5906,已校验
+project/releases/Iceland-1960/v01/Iceland 1960 5km.mml,固定底稿、规则与复算代码,,releases/Iceland-1960/v01/Iceland 1960 5km.mml,1482394,51aa6cc10351c3964a2f721a5f530435ecd51d7174d1c6b554a3a50954595d1c,已校验
+project/releases/Iceland-1960/v01/Iceland 1960 5km.png,固定底稿、规则与复算代码,,releases/Iceland-1960/v01/Iceland 1960 5km.png,432085,c026a17a7f6e28567b40dc4ee370756183d00930e456d56a39f3f64b50628dbb,已校验
+project/releases/Iceland-1960/v01/README.md,固定底稿、规则与复算代码,,releases/Iceland-1960/v01/README.md,3722,ad6b36cf4418db86758ddf2dbf9fc0214aa7f8804ed4641f47b91f572bd11534,已校验
+project/releases/Iceland-1960/v01/SHA256SUMS,固定底稿、规则与复算代码,,releases/Iceland-1960/v01/SHA256SUMS,593,094ec7fba4739149d25937f8204a06052f729cf0369a832ffa196ea12332560c,已校验
+project/regions/iceland1960/build.py,固定底稿、规则与复算代码,,regions/iceland1960/build.py,9455,60552d93bf7507a45b70984768a21bdfe6c6b460f240fa3df48ed866768c303f,已校验
+project/regions/iceland1960/fetch.py,固定底稿、规则与复算代码,,regions/iceland1960/fetch.py,2049,bb39f15cdb24bdf903bbc552302829319b5dc26e74cb0a71e05d9ce5f111125d,已校验
+project/regions/iceland1960/places.txt,固定底稿、规则与复算代码,,regions/iceland1960/places.txt,1736,a812301a1dcdb9690b9c5d54f04204ba9ae5c969d8ee5f7ca6d030116ce8b72b,已校验
+project/regions/iceland1960/preview.html,固定底稿、规则与复算代码,,regions/iceland1960/preview.html,3479,f4dbaa22384f24317a1e4a883b1be389c46633e550cfb00ae2954ec593f7684f,已校验
+project/regions/iceland1960/preview.py,固定底稿、规则与复算代码,,regions/iceland1960/preview.py,6643,43f7e56aeeaceb41ba6eafb86911aad1a5fc8c0627df1d65dcd483b010fb7b3c,已校验
+project/regions/iceland1960/README.md,固定底稿、规则与复算代码,,regions/iceland1960/README.md,3722,ad6b36cf4418db86758ddf2dbf9fc0214aa7f8804ed4641f47b91f572bd11534,已校验
+project/regions/iceland1960/routes.txt,固定底稿、规则与复算代码,,regions/iceland1960/routes.txt,2660,7112eff60b7657672458e7ee2e5a962a5e22a25442a358fe9db75f4dabf4eb43,已校验
+project/regions/iceland1960/sha256.json,固定底稿、规则与复算代码,,regions/iceland1960/sha256.json,2680,6643405d50b26d4cd7af20d57c8c6fffd43487829157e9b7b99662e7ec69170e,已校验
+project/regions/iceland1960/v02/build.py,固定底稿、规则与复算代码,,regions/iceland1960/v02/build.py,9925,59f22b15fd257de75dba01a55405a4daeed5169766c8b2abd717a23255def66a,已校验
+project/regions/iceland1960/v02/coast_sha256.json,固定底稿、规则与复算代码,,regions/iceland1960/v02/coast_sha256.json,352,d73ff16671725e685fa77a661c296338ad884370c78672e9d5e3e588c1bc2a93,已校验
+project/regions/iceland1960/v02/coast_sources.py,固定底稿、规则与复算代码,,regions/iceland1960/v02/coast_sources.py,1505,931e2d11afa524bcf571aab2b23084702764be85f6d9d8e6700bd5752cb766d9,已校验
+project/regions/iceland1960/v02/layers.py,固定底稿、规则与复算代码,,regions/iceland1960/v02/layers.py,2448,de280582825f2ebb2be8e6b8a7abc67acec097c3a5adf611714940a276b9f4d8,已校验
+project/regions/iceland1960/v02/preview.html,固定底稿、规则与复算代码,,regions/iceland1960/v02/preview.html,8076,6c3d238264c8f76f0fb2a88e7df261b961b4a6b470ee48bb6dec9bc071b39945,已校验
+project/regions/iceland1960/v02/README.md,固定底稿、规则与复算代码,,regions/iceland1960/v02/README.md,4191,894a6ffc12acdbe589056d0d90784eb2db127820643c0f455f005965371a3746,已校验
+project/regions/iceland1960/v03/labels.py,v03 地名规则与核查,,regions/iceland1960/v03/labels.py,2319,af3f444ada23e22779785e5b13509ba93cfc9849dab0ab56f2aa266b608b61b7,已保存
+project/regions/iceland1960/v03/README.md,v03 地名规则与核查,,regions/iceland1960/v03/README.md,1514,519f9b28a04ee9263fccceb1a0dc35c71224915a55be104bd940dbf46c7a32f2,已保存
+feedback/Iceland-v02-labels.png,用户提供的 v02 游戏截图，核对湖名及居民点字体,,out/Iceland-v02-labels.png,1002289,0d8f1931178eb1452503075024de426251e6c526a5213181392d23f3fc923abc,已校验

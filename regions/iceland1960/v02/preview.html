@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冰岛 1960 · 港口与登陆区 | TOAW IV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#092334;color:#f6f3e7;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;display:grid;grid-template-columns:288px 1fr;height:100dvh}
+aside{background:#102f40;padding:24px;overflow:auto;border-right:1px solid #355262}h1{font-size:27px;letter-spacing:1px;margin:0 0 12px}small{color:#93c4cd;letter-spacing:1.5px}h2{margin:19px 0 7px;font-size:14px;color:#acd1db}
+button,select,a{font:inherit;color:inherit}select,button{background:#1a4459;border:1px solid #487183;cursor:pointer;padding:6px 9px;border-radius:5px}select{width:100%}button:hover{background:#326077}a{color:#a6dfe7}label{display:flex;gap:8px;align-items:center;cursor:pointer;padding:5px 0}label b{margin-left:auto;font-variant-numeric:tabular-nums}input{accent-color:#7fdbcd;width:16px;height:16px}i{display:inline-block;width:10px;height:10px;border-radius:50%}.gold{color:#ffd06a}p{color:#c1dbe2;margin:7px 0 12px;font-size:13px}section{padding:14px 0;border-top:1px solid #426170;margin-top:16px}nav{display:flex;gap:6px;margin-top:12px}nav button{flex:1}main{overflow:auto;position:relative}#sheet{position:relative;margin:auto;cursor:crosshair}img,svg{display:block;width:100%;height:100%}svg{position:absolute;inset:0;pointer-events:none}#info{white-space:pre-line;color:#ddedf1;min-height:112px;line-height:1.8}#caption{font-size:17px;font-weight:700}#state{color:#99becd;font-size:12px}
+@media(max-width:760px){body{display:flex;flex-direction:column-reverse}aside{padding:12px;flex:1}main{height:52dvh}h1{display:inline;font-size:18px;margin-left:12px}h2{margin:6px 0}}
+</style>
+<aside><small>TOAW IV　/　V02</small><h1>冰岛 1960</h1>
+<select id="pick" aria-label="定位港口或地名"><option value="">选择港口或地名</option></select>
+<nav><button id="less" aria-label="缩小">−</button><button id="fit">全图</button><button id="more" aria-label="放大">＋</button></nav>
+<h2>海岸通行</h2>
+<label><input type="checkbox" checked id="ports"><i style="background:#ffd06a"></i>港口与深水航道<b></b></label>
+<label><input type="checkbox" checked id="normal"><i style="background:#58f6d7"></i>普通部队可登陆<b></b></label>
+<label><input type="checkbox" checked id="amph"><i style="background:#ff9186"></i>仅两栖部队可登陆<b></b></label>
+<p>港口计入普通登陆区。黄线显示一条连续深水路径，选中港口可单独追踪。关闭三层可查看原始地形。</p>
+<section><div id="caption" class="gold">逐格查看</div><div id="info">悬停查看格子信息，单击锁定。\n再次单击同格解除锁定。\n放大后可滚动查看相邻区域。</div><div id="state"></div></section>
+<a href="Iceland 1960 Meta/00 资料索引.html">资料索引 ↗</a>　<a href="Ports.csv">逐港核查表 ↗</a>
+</aside>
+<main><div id="sheet"><img alt="冰岛地形图" draggable="false" src="data:image/png;base64,__PNG__"><svg viewBox="0 0 1440 1140" aria-hidden="true"><g id="lines"></g><g id="green"></g><g id="red"></g><g id="gold"></g><circle id="ring" cx="-20" cy="-20" r="7" stroke="white" stroke-width="1.5" fill="none"/></svg></div></main>
+<script>
+const map=__DATA__,q=s=>document.querySelector(s),area=q('main'),sheet=q('#sheet'),pick=q('#pick')
+const types={Ocean:'深水',Shallows:'浅水',Town:'城镇',Ice:'冰盖',Alpine:'高山',Mountains:'山地',Hills:'丘陵',Sand:'沙地',Barren:'荒地',Lowland:'开阔地'}
+const normal=new Set(map.normal),amph=new Set(map.amph),lakes=new Set(map.inland),ports=Object.keys(map.routes).map(Number)
+const coord=i=>[Math.floor(i/85),i%85]
+function pos(i){const [x,y]=coord(i);return [720+(x-69)*10.4*Math.sqrt(3)/2,139+(y-x%2*.5)*10.4]}
+function svg(parent,name,props){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',name)
+ for(const [k,v] of Object.entries(props))el.setAttribute(k,v)
+ q(parent).appendChild(el);return el
+}
+let zoom=1,selected=-1
+for(const [title,test] of [['港口',i=>map.routes[i]],['其他地名',i=>!map.routes[i]]]){
+ const group=document.createElement('optgroup');group.label=title
+ map.cells.map((d,i)=>[d[0],i]).filter(([t,i])=>t&&test(i)).sort().forEach(([t,i])=>group.appendChild(new Option(t,i)))
+ pick.appendChild(group)
+}
+for(const [id,layer,ids,color,r] of [['normal','green',map.normal,'#58f6d7',3.9],['amph','red',map.amph,'#ff9186',3.5],['ports','gold',ports,'#ffd06a',5]]){
+ const control=q('#'+id)
+ control.parentNode.querySelector('b').textContent=ids.length
+ for(const i of ids){
+  if(id==='normal'&&map.routes[i])continue
+  const [cx,cy]=pos(i)
+  svg('#'+layer,'circle',{cx,cy,r,fill:color,stroke:'#102f40','stroke-width':1})
+  if(id==='ports')svg('#gold','circle',{cx,cy,r:2,fill:'#102f40'})
+ }
+ control.onchange=layers
+}
+function layers(){
+ const enabled=q('#ports').checked
+ q('#lines').replaceChildren()
+ for(const [key,path] of Object.entries(map.routes)){
+  if(enabled&&(!map.routes[selected]||Number(key)===selected))
+   svg('#lines','polyline',{points:[+key,...path].map(i=>pos(i).join(',')).join(' '),fill:'none',stroke:'#ffd06a','stroke-width':map.routes[selected]?2.2:1.25})
+ }
+ q('#gold').style.display=enabled?'':'none'
+ q('#green').style.display=q('#normal').checked?'':'none'
+ q('#red').style.display=q('#amph').checked?'':'none'
+ if(!enabled&&q('#normal').checked)for(const i of ports){
+  const [cx,cy]=pos(i);svg('#lines','circle',{cx,cy,r:4,fill:'#58f6d7',stroke:'#102f40'})
+ }
+}
+function show(i){
+ if(i<0)return
+ const [label,k,h,w,n,f,r,v]=map.cells[i],path=map.routes[i]
+ const prefix=map.fonts?.[i]
+ if(map.fonts)q('#caption').style.color=prefix==='#2'?'#58d9ff':'#ffdf70'
+ q('#caption').textContent=(label||types[k])+'  ('+coord(i).join(', ')+')'
+ q('#info').textContent=[[prefix?(prefix==='#2'?'蓝字 ':'黄字 ')+prefix:'',lakes.has(i)?'封闭水体':types[k],f&1?'港口':'',f&2?'机场':'',r?'公路':'',v?'河流':''].filter(Boolean).join(' · '),
+ normal.has(i)?'普通部队可登陆':amph.has(i)?'仅两栖部队可登陆':'',
+ path?'邻接深水 ('+coord(path[0])+')，至图边 '+path.length+' 格':map.reason[i],
+ n+'° N　'+(-w)+'° W'].filter(Boolean).join('\n')
+ q('#state').textContent=selected>=0?'已锁定 · 再次单击解除':'单击锁定此格'
+ const [x,y]=pos(i);q('#ring').setAttribute('cx',x);q('#ring').setAttribute('cy',y)
+}
+function size(z){
+ zoom=Math.min(8,Math.max(1,z))
+ const width=Math.min(area.clientWidth,area.clientHeight*1440/1140)*zoom
+ sheet.style.width=width+'px';sheet.style.height=width*1140/1440+'px'
+ if(selected>=0){
+  const [x,y]=pos(selected);area.scrollTo(x*width/1440-area.clientWidth/2,y*width/1440-area.clientHeight/2)
+ }
+}
+function select(i){
+ selected=i;pick.value=i>=0&&map.cells[i][0]?String(i):''
+ if(i>=0){show(i);if(map.routes[i])q('#ports').checked=true}
+ else{q('#caption').style.color='';q('#ring').setAttribute('cx',-20);q('#state').textContent='已解除锁定';q('#caption').textContent='逐格查看';q('#info').textContent='悬停查看地形与登陆条件，单击锁定。'}
+ layers()
+}
+function hit(e){
+ const box=sheet.getBoundingClientRect(),u=(e.clientX-box.left)*1440/box.width,v=(e.clientY-box.top)*1140/box.height
+ const ix=Math.round((u-720)/(10.4*Math.sqrt(3)/2)+69)
+ let best=-1,dist=6.1
+ for(let x=Math.max(ix-1,0);x<=Math.min(ix+1,138);x++){
+  const y=Math.round((v-139)/10.4+x%2*.5)
+  if(y<0||y>84)continue
+  const i=x*85+y,[a,b]=pos(i),d=Math.hypot(a-u,b-v)
+  if(d<dist){dist=d;best=i}
+ }
+ return best
+}
+sheet.onmousemove=e=>{if(selected<0)show(hit(e))}
+sheet.onclick=e=>{const i=hit(e);select(i===selected?-1:i)}
+pick.onchange=()=>{select(pick.value===''?-1:+pick.value);size(selected<0?1:Math.max(zoom,2))}
+q('#less').onclick=()=>size(zoom/1.4)
+q('#more').onclick=()=>size(zoom*1.4)
+q('#fit').onclick=()=>{select(-1);size(1);area.scrollTo(0,0)}
+window.onresize=()=>size(zoom)
+q('#info').textContent=q('#info').textContent.replaceAll('\\n','\n')
+layers();size(1)
+</script></html>

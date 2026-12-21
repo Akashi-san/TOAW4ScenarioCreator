@@ -6,3 +6,12 @@ out/
 .env
 
 * Meta/
+
+# After the Iceland v03 snapshot, generated maps and metadata stay local.
+# Tracked historical fixtures remain versioned.
+/releases/
+*.gam
+*.mml
+*.sce
+00 来源清单.csv
+00 资料索引.html

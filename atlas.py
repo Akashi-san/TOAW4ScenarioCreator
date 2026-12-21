@@ -66,14 +66,25 @@ def build(full):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['verify','build','reproduce','germany1985','iceland1960'])
+    parser.add_argument('action',choices=['verify','build','reproduce','germany1985','iceland1960','iceland1960-v02','iceland1960-v03'])
     parser.add_argument('--full',action='store_true',help='rebuild the v1 source map first')
     parser.add_argument('--fetch',action='store_true',help='download missing Iceland inputs and verify hashes')
     args=parser.parse_args()
-    if args.fetch and args.action!='iceland1960':
+    if args.fetch and args.action not in ('iceland1960','iceland1960-v02','iceland1960-v03'):
         parser.error('--fetch requires iceland1960')
     if args.action=='verify':
         verify()
+    elif args.action in ('iceland1960-v02','iceland1960-v03'):
+        if not __debug__:
+            raise SystemExit('Run without -O to enable map validation.')
+        if args.fetch:
+            from regions.iceland1960.fetch import main
+            from regions.iceland1960.v02.coast_sources import fetch
+            main()
+            fetch()
+        from regions.iceland1960.v02.build import build_v02
+        directory, stem = build_v02(revision=args.action.split('-')[-1])
+        check(directory,stem)
     elif args.action=='iceland1960':
         if not __debug__:
             raise SystemExit('Run without -O to enable map validation.')
@@ -95,4 +106,3 @@ if __name__=='__main__':
         if original!=build(args.full):
             raise SystemExit('Generated map differs from the frozen map. Inspect out/.')
         print('Frozen MAP reproduced successfully.')
-

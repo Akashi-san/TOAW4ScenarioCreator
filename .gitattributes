@@ -4,3 +4,4 @@ baseline/** -text
 reference/** -text
 *.xlsx binary
 releases/Iceland-1960/v01/** -text
+releases/Iceland-1960/v03/** -text whitespace=cr-at-eol

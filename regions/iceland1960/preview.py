@@ -3,7 +3,7 @@ import base64,json,math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-def render(out,name,W,H,keys,a,labels,height,N,lon,lat):
+def render(out,name,W,H,keys,a,labels,height,N,lon,lat,coastal=None):
     s=2
     img=Image.new('RGB',(1440*s,1140*s),'#102f40')
     d=ImageDraw.Draw(img)
@@ -23,6 +23,9 @@ def render(out,name,W,H,keys,a,labels,height,N,lon,lat):
         d.ellipse(((x-r)*s,(y-r)*s,(x+r)*s,(y+r)*s),fill=c)
     palette={'Ocean':'#12394d','Shallows':'#28647a','Lowland':'#a4b68a','Sand':'#ddc692','Barren':'#b7aa8b',
              'Hills':'#888c65','Mountains':'#7e6e5f','Alpine':'#574e49','Ice':'#d9f3f4','Town':'#f8db9f'}
+    if coastal:
+        access,rows=coastal
+        palette['Shallows']='#438aa0'
     cells=[]
     for i,v in enumerate(a):
         x,y=pos(i)
@@ -51,15 +54,35 @@ def render(out,name,W,H,keys,a,labels,height,N,lon,lat):
              'Seydisfjordur':(12,-6),'Hofn':(12,5),'Egilsstadir':(-13,0),'Djupivogur':(12,6),
              'Vatnajokull':(0,0),'Hofsjokull':(0,0),'Langjokull':(0,0),'Hekla(1491)':(9,-10),
              'Reykjahlid':(12,6),'Kirkjubaejarklaustur':(0,18)}
+    corrected=name.endswith('v03')
+    if corrected:
+        offsets.update(Thingvallavatn=(13,-6),Thorisvatn=(-13,9),Myvatn=(10,22))
     for i,label in labels.items():
         t=label[2:]
         if t not in offsets:continue
         x,y=pos(i)
         dx,dy=offsets[t]
+        if coastal:
+            # The interactive sheet still indexes every place.
+            if t in {'Siglufjordur','Stykkisholmur','Patreksfjordur'}:
+                continue
+            x+=dict(Raufarhofn=-39,Husavik=-18,Djupivogur=-32,
+                    Borgarnes=22,Reykjahlid=7,Egilsstadir=-14).get(t,0)
+            dx,dy={'REYKJAVIK':(28,9),'Keflavik':(-33,-3),'Isafjordur':(-17,-33),
+                   'Akureyri':(-20,-12),'Blonduos':(10,24),'Reykjahlid':(0,-18),
+                   'Kirkjubaejarklaustur':(-6,-24),'Seydisfjordur':(-23,15),'Djupivogur':(0,-24),
+                   'Hofn':(12,24),'Raufarhofn':(0,-33),'Egilsstadir':(0,-18),
+                   'Husavik':(0,45),'Borgarnes':(0,-30),'Grimsey':(0,-18),
+                   'Vik':(0,24)}.get(t,(dx,dy))
         ice=t.endswith('jokull')
+        color='#ffcf81' if t=='REYKJAVIK' else '#ffffff'
+        if corrected:
+            color='#58d9ff' if label.startswith('#2') else '#ffdf70'
         text(x+dx,y+dy,t.upper() if ice else t,18 if t=='REYKJAVIK' else 13 if ice else 15,
-             '#ffcf81' if t=='REYKJAVIK' else '#ffffff',('l' if dx>0 else 'r' if dx<0 else 'm')+'m',True,2)
-    text(58,35,'TOAW  IV     /     NORTH ATLANTIC                                     01     /     MAP SHEET',13,'#9dced6',bold=True)
+             color,('l' if dx>0 else 'r' if dx<0 else 'm')+'m',True,2)
+    sheet='02     /     COASTAL ACCESS' if coastal else '01     /     MAP SHEET'
+    if corrected:sheet='03     /     COASTAL ACCESS'
+    text(58,35,'TOAW  IV     /     NORTH ATLANTIC                                     '+sheet,13,'#9dced6',bold=True)
     text(55,82,'ICELAND   1960',42,bold=True)
     text(1380,48,'5 km / hex     ·     139 × 85',23,anchor='rm',bold=True)
     text(1380,84,'65° N    19° W      /      Azimuthal equidistant',15,'#b8d4d7','rm')
@@ -68,8 +91,9 @@ def render(out,name,W,H,keys,a,labels,height,N,lon,lat):
     line(1343,201,1343,252,'#eef4db',2)
     line(1343,201,1335,221,'#eef4db',2)
     line(1343,201,1351,221,'#eef4db',2)
-    for j in range(4):line(1100+52*j,993,1152+52*j,993,'#eff5e8' if j%2==0 else '#79aaba',6)
-    for j,t in enumerate(['0','50','100 km']): text(1100+104*j,975,t,14,anchor='mm')
+    bar=1140 if coastal else 1100
+    for j in range(4):line(bar+52*j,993,bar+52*(j+1),993,'#eff5e8' if j%2==0 else '#79aaba',6)
+    for j,t in enumerate(['0','50','100 km']): text(bar+104*j,975,t,14,anchor='mm')
     line(56,1030,1384,1030,'#63929b')
     for j,t in enumerate(['Shallows','Lowland','Barren','Hills','Mountains','Alpine','Ice']):
         x=58+j*145
@@ -83,6 +107,10 @@ def render(out,name,W,H,keys,a,labels,height,N,lon,lat):
     text(1380,1106,'1959 routes   ·   Natural Earth   ·   AWS Terrain   ·   GeoNames',14,'#b8d4d7','rm')
     png=out/(name+'.png')
     img.save(png)
+    if coastal:
+        from .v02.layers import export_layers
+        export_layers(out,name,img,cells,access,rows,pos,font)
+        return
     img.resize((1008,798),Image.Resampling.LANCZOS).save(out.parent/'overview.png')
     html=Path(__file__).with_name('preview.html').read_text('utf8')
     (out/(name+'.html')).write_text(html.replace('__PNG__',base64.b64encode(png.read_bytes()).decode()).replace('__DATA__',json.dumps(cells,separators=(',',':'))),'utf8')
