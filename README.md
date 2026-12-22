@@ -8,6 +8,17 @@
 
 此后新生成的地图、剧本及其元数据（含预览、说明、核查表、来源清单和资料缓存）仅保存在本地。程序继续在 out/ 下生成完整交付包。验收后请在本地交付目录按版本保留整套文件。跨设备使用同一份输出时需要另行复制。GitHub 保留既有样例，后续同步程序、可复用配置、测试和开发文档。
 
+## 线性地形与陡坡
+
+新地区使用 src/edge_terrain.py。先保留原始矢量及图框外至少一格，按投影格心用 trace_sides 收集跨边证据。通过 write_terminals 选接水、出图方向。陆格指向水面的半边保留在陆格，图外半边按源线走向选取。不要只因邻水、靠图边就延长。用 simplify_frame 整理边缘路口，复查沿边切线、过密出口、连通分量和真实源头。用 escarpments 对高程进行法向剖面采样，分级阈值按地区与尺度设置，高侧写入方向位。导出后对两个文件分别执行 validate 并核查剩余断点。旧版冻结流程保持可复现。
+
+格边处理首个冻结版本的标签为 `atlas-edge-v1.0`。`python atlas.py verify` 检查冻结基线，`python atlas.py edge-tests` 检查多尺度出图、河口与断崖。未恢复本地伊斯帕尼奥拉岛样例时，实图河口测试会跳过。
+
+两个地区的生成程序及空白预览模板随代码保存。换机复算需另行恢复本地交付包中的输入。
+
+- `python atlas.py beijingwest` 使用北京西北部交付包的 `Meta/out/WestBJInputs`，在仓库中恢复为 `out/WestBJInputs`。
+- `python atlas.py hispaniola1962` 使用伊斯帕尼奥拉岛交付包的 `Meta/data`，在仓库中恢复为 `out/HispaniolaInputs`。在运行实图河口测试前先生成该图。
+
 ## 冰岛 1960
 
 [第三版地名说明](regions/iceland1960/v03/README.md)。运行 `python atlas.py iceland1960-v03`，沿用第二版海岸设计并逐项检查蓝色水体与黄色陆地地名。

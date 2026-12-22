@@ -66,7 +66,7 @@ def build(full):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['verify','build','reproduce','germany1985','iceland1960','iceland1960-v02','iceland1960-v03'])
+    parser.add_argument('action',choices=['edge-tests','beijingwest','hispaniola1962','verify','build','reproduce','germany1985','iceland1960','iceland1960-v02','iceland1960-v03'])
     parser.add_argument('--full',action='store_true',help='rebuild the v1 source map first')
     parser.add_argument('--fetch',action='store_true',help='download missing Iceland inputs and verify hashes')
     args=parser.parse_args()
@@ -93,6 +93,23 @@ if __name__=='__main__':
             main()
         subprocess.run([sys.executable,'-X','utf8',str(ROOT/'regions/iceland1960/build.py')],check=True)
         check(ROOT/'out'/'Iceland-1960','Iceland 1960 5km')
+    elif args.action=='edge-tests':
+        if not __debug__:
+            raise SystemExit('Run without -O to enable map validation.')
+        import unittest
+        suite=unittest.defaultTestLoader.discover(str(ROOT/'tests'),pattern='test_edge_terrain.py')
+        if not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful():
+            raise SystemExit(1)
+    elif args.action=='beijingwest':
+        if not __debug__:
+            raise SystemExit('Run without -O to enable map validation.')
+        from regions.beijingwest.build import build_map
+        check(*build_map())
+    elif args.action=='hispaniola1962':
+        if not __debug__:
+            raise SystemExit('Run without -O to enable map validation.')
+        from regions.hispaniola1962.build import build_map
+        check(*build_map())
     elif args.action=='germany1985':
         if not __debug__:
             raise SystemExit('Run without -O to enable map validation.')

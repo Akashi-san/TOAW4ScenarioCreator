@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伊斯帕尼奥拉岛 · 1962</title>
+<style>
+*{box-sizing:border-box}body{background:#0c2431;color:#e8f1ec;margin:0;font:15px/1.55 "Microsoft YaHei",sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,footer,nav{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:10px 2vw}header{border-bottom:1px solid #285267}b{font-size:21px;letter-spacing:1px}a{color:#9bdadd;text-decoration:none}header a:first-of-type{margin-left:auto}
+button,input,select{font:inherit;border-radius:5px;background:#173f52;border:1px solid #376077;color:#fff;padding:5px 10px;max-width:210px}button,label,select{cursor:pointer}button:hover{background:#326678}input[type=checkbox]{accent-color:#e4bf6e}nav{background:#102f40;gap:9px 15px}
+main{position:relative;flex:1;min-height:120px;overflow:auto;background:#061923;touch-action:pan-x pan-y}
+#sheet{position:relative;margin:auto;aspect-ratio:3640/2240}
+img,canvas{width:100%;height:100%;display:block;position:absolute}canvas{cursor:crosshair}
+footer{min-height:54px;font-variant-numeric:tabular-nums;color:#abd0d6}#info{color:#fff1c7;flex:1}span{white-space:nowrap}#ports{color:#ffd37a}#reg{color:#63f6ce}#amph{color:#ff9a90}
+</style>
+<header><b>伊斯帕尼奥拉岛</b><span>1962 年　5 公里 / 格</span><a href="README.md">制图说明</a><a href="Ports.csv">逐港核查</a><a href="Hispaniola 1962 Meta/00 资料索引.html">资料索引 ↗</a></header>
+<nav><button id="fit">全图</button><button id="minus">−</button><button id="plus">＋</button>
+<input id="find" list="names" placeholder="查找城镇或水体" autocomplete="off"><datalist id="names"></datalist>
+<select id="route" aria-label="港口深水航线"><option value="">选择港口查看航道</option><option value="all">全部航道</option></select>
+<label><input id="labels" type="checkbox" checked>地名</label>
+<label id="ports"><input id="p" type="checkbox" checked>港口 12</label>
+<label id="reg"><input id="n" type="checkbox">共用深水 16</label>
+<label id="amph"><input id="a" type="checkbox">仅两栖 488</label></nav>
+<main><div id="sheet"><img alt="海地和多米尼加地形交通图" src="data:image/png;base64,__IMG__"><canvas width="3640" height="2240"></canvas></div></main>
+<footer><div id="info">点击地图查询格子。港口和共用深水岸格均允许普通部队卸载。</div><span>滚轮缩放　·　拖动平移　·　双击复位</span></footer>
+<script>
+const data=__DATA__, q=s=>document.querySelector(s), c=q('canvas'), ctx=c.getContext('2d'), frame=q('main'), sheet=q('#sheet'),route=q('#route')
+let active=-1, zoom=1, drag=null
+function hit(x,y){
+ let best=1e6,idx=-1
+ const col=Math.round((x-1820)/(12.5*Math.sqrt(3)))+81
+ for(let a=Math.max(0,col-1);a<=Math.min(162,col+1);a++){
+  const row=Math.round((y-180)/25+a%2*.5)
+  if(row<0||row>=77)continue
+  const i=a*77+row,[u,v]=data.cells[i],d=(x-u)**2+(y-v)**2
+  if(d<best){idx=i;best=d}
+ }
+ return best<220?idx:-1
+}
+function dot(i,r,color){
+ let [x,y]=data.cells[i];ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#0b2432';ctx.lineWidth=3;ctx.stroke()
+}
+function draw(){
+ ctx.clearRect(0,0,c.width,c.height)
+ if(q('#labels').checked){
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='#112735';ctx.lineWidth=6
+ for(const [i,x,y,size,color] of data.labels){
+ if((size<=20&&zoom<1.45)||(size===16&&zoom<2.4))continue
+ const t=data.cells[i][2];ctx.font='bold '+size+'px "Segoe UI",sans-serif';ctx.strokeText(t,x,y);ctx.fillStyle=color;ctx.fillText(t,x,y)
+ }}
+ for(const [i,path] of Object.entries(data.routes))if(route.value===i||route.value==='all'){
+ ctx.beginPath();for(const j of [i,...path])ctx.lineTo(...data.cells[j].slice(0,2))
+ ctx.strokeStyle='#ffc767';ctx.lineWidth=6;ctx.stroke()
+ }
+ if(q('#a').checked)for(const i of data.amph)dot(i,8,'#ff9687')
+ if(q('#n').checked)for(const i of data.normal)dot(i,10,'#63f6ce')
+ if(q('#p').checked)for(const i of Object.keys(data.routes)){dot(i,13,'#ffd37a');dot(i,5,'#153c50')}
+ if(active>=0){const [x,y]=data.cells[active];ctx.beginPath();ctx.arc(x,y,20,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke()}
+}
+function scale(z,x=frame.clientWidth/2,y=frame.clientHeight/2){
+ const u=(frame.scrollLeft+x)/sheet.clientWidth,v=(frame.scrollTop+y)/sheet.clientHeight
+ zoom=Math.min(Math.max(z,1),10)
+ const width=Math.min(frame.clientWidth,frame.clientHeight*3640/2240)
+ sheet.style.width=(width*zoom)+'px'
+ frame.scrollLeft=u*sheet.clientWidth-x;frame.scrollTop=v*sheet.clientHeight-y;draw()
+}
+function select(i,center){
+ if(i<0)return
+ active=i
+ const [x,y,t,country,g,terrain,lo,la,ht]=data.cells[i]
+ const path=data.routes[i]
+ q('#info').textContent=[t, country==='HT'?'海地':country==='DO'?'多米尼加':'','('+Math.floor(i/77)+','+(i%77)+')',g,terrain,ht===null?'':ht+' m',la+'°N '+(-lo)+'°W',path?'至图边深水航道 '+path.length+' 格':''].filter(Boolean).join('　')
+ if(center){scale(Math.max(zoom,2.5));frame.scrollLeft=x/3640*sheet.clientWidth-frame.clientWidth/2;frame.scrollTop=y/2240*sheet.clientHeight-frame.clientHeight/2}
+ draw()
+}
+const names=data.cells.map((row,i)=>[row[2],i]).filter(([t])=>t).sort()
+for(const [t,i] of names){q('#names').appendChild(new Option(t,t));if(i in data.routes)route.appendChild(new Option(t,i))}
+function search(){const t=q('#find').value.trim().toLowerCase();if(!t)return
+const found=names.find(([s])=>s.toLowerCase()===t)||names.find(([s])=>s.toLowerCase().includes(t))
+if(found){route.value='';select(found[1],true)}else q('#info').textContent='未找到该地名'}
+q('#find').onchange=search;q('#find').onkeydown=e=>{if(e.key==='Enter')search()}
+route.onchange=()=>{active=-1;scale(1);if(route.value==='all'||!route.value){q('#info').textContent='金色航线从港口通往图边，航程按水格计。';draw()}else select(Number(route.value),false)}
+for(const id of ['#a','#p','#n','#labels'])q(id).onchange=draw
+function reset(){active=-1;route.value='';q('#find').value='';q('#info').textContent='点击格子查询。港口与共用深水岸格均允许普通部队卸载。';scale(1)}
+q('#fit').onclick=reset;q('#plus').onclick=()=>scale(zoom*1.45);q('#minus').onclick=()=>scale(zoom/1.45)
+c.ondblclick=reset
+frame.onwheel=e=>{e.preventDefault();const r=frame.getBoundingClientRect();scale(zoom*(e.deltaY<0?1.2:1/1.2),e.clientX-r.left,e.clientY-r.top)}
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY,frame.scrollLeft,frame.scrollTop];c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(drag){frame.scrollLeft=drag[2]+drag[0]-e.clientX;frame.scrollTop=drag[3]+drag[1]-e.clientY}}
+c.onpointercancel=()=>drag=null
+c.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){
+const r=c.getBoundingClientRect();select(hit((e.clientX-r.left)*3640/r.width,(e.clientY-r.top)*2240/r.height),false)}drag=null}
+window.onresize=()=>scale(zoom);scale(1)
+</script></html>
