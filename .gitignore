@@ -15,3 +15,10 @@ out/
 *.sce
 00 来源清单.csv
 00 资料索引.html
+
+# Private equipment, saves and collaboration packages
+*.eqp
+*.sal
+/Transfer/
+/Work/Evidence/
+/TOAW-Return-*/

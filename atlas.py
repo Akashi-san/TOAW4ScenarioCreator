@@ -65,7 +65,24 @@ def build(full):
         return rebuilt
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser()
+    if sys.argv[1:2] == ['north']:
+        from src.north import main
+        main(sys.argv[2:])
+        raise SystemExit(0)
+    if sys.argv[1:2] == ['sce-tests']:
+        if not __debug__ or len(sys.argv) != 2:
+            raise SystemExit('Run python atlas.py sce-tests without additional options or -O.')
+        import unittest
+        suite = unittest.TestSuite(
+            unittest.defaultTestLoader.discover(str(ROOT/'tests'), pattern=pattern)
+            for pattern in ('test_sce.py', 'test_tracks.py')
+        )
+        raise SystemExit(0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1)
+    if sys.argv[1:2] == ['sce']:
+        from src.sce import main
+        main(sys.argv[2:])
+        raise SystemExit(0)
+    parser=argparse.ArgumentParser(epilog='Additional commands: sce --help, sce-tests, north --help')
     parser.add_argument('action',choices=['edge-tests','beijingwest','hispaniola1962','verify','build','reproduce','germany1985','iceland1960','iceland1960-v02','iceland1960-v03'])
     parser.add_argument('--full',action='store_true',help='rebuild the v1 source map first')
     parser.add_argument('--fetch',action='store_true',help='download missing Iceland inputs and verify hashes')

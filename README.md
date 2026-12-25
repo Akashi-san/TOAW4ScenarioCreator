@@ -1,6 +1,46 @@
-# TOAW4ScenarioCreator · TOAW IV 地图
+# TOAW4ScenarioCreator · TOAW IV 地图与剧本
 
-这是可独立复算的TOAW4地图项目。使用 baseline/ 中的 .gam、.mml 和 HTML 预览无需安装 Python。生成和修改地图需要 Python 3.12 与依赖，无需安装游戏。实际载入测试需要 TOAW IV。这里已完成地图与剧本 XML 拆装，其他地区的自动适配、战斗序列和事件的自动设计仍待开发。
+冻结版本 `atlas-sce-v1.0` 支持地图生成、GAM/MML 成对导出、双方 OOB、补给和增援、事件控制的五轨计划，以及实验性 SCE 151 写入。北德流程把上述步骤串联起来。新地区仍需单独设计投影、地形、编制和事件。
+
+使用 baseline/ 中的 GAM、MML 和 HTML 预览无需安装 Python。开发使用 Python 3.12 和 requirements.txt。离线生成无需启动游戏，实机验收需要 TOAW IV。
+
+## 验证冻结版
+
+从仓库根目录用虚拟环境的 Python 运行，禁止使用 `-O`。
+
+```sh
+python atlas.py verify
+python atlas.py sce-tests
+python -m unittest discover -s tests -v
+```
+
+第一步校验北京冻结基线，第二步用合成数据检查 SCE 和换轨事件，第三步运行全套测试。新克隆不带本地实例，相关集成测试会显示跳过。恢复输入后再运行全套测试，核对跳过项。文件验证不替代实机测试。
+
+## 实验性 SCE 写入
+
+用 `python atlas.py sce --help` 查看参数。[SCE 写入说明](SCE.md) 列出底稿要求、地图尺寸、双方 OOB、事件和复核方法。仅有 MML 时生成地图底稿。具备受支持的完整 GAM 和指定 SCE 底稿时，可以直接生成新开局剧本。编辑器导入仍可使用。
+
+## 北德剧本
+
+在本地交付的 Meta 中找到以下三个路径，按原层级恢复到仓库根目录。只补充缺失的输入，已有文件先核对来源清单和哈希。保留当前仓库的 atlas.py 和 src/。
+
+- `out/Lab1224/Event Lab L.sce` 为经过校验的二进制底稿。
+- `out/SCE-v12/Cedar Plain 1943 5km v01/Cedar Plain.gam` 为 XML 底稿。
+- `out/Hamburg/inputs/` 包括地理图层、地名、编队、计划表和设计依据。仅 lab、gate 两组实验可以省略该目录。
+
+全部命令离线运行，每次使用新的版本名，结果写入 `out/Hamburg/<版本名>/`。
+
+|命令|结果|
+|---|---|
+|`python atlas.py north build native-test`|默认版 Hamburg 1989，复现 v02，标称 24 回合，按原生规则结算|
+|`python atlas.py north build fixed-test --fixed-end`|期限对照版 Hamburg 1989 v03，进入第 25 日时触发结束事件|
+|`python atlas.py north lab lab-test`|固定回合和占领状态对照|
+|`python atlas.py north gate gate-test`|相邻格实际占领、同条件事件冲突对照|
+|`python atlas.py north probe probe-test`|施韦林占领实验，变更部署，保留 v02 的 41 条事件和所有目标，仅供诊断|
+
+两种正式构建共用日历、地图、编制、目标、补给及首 41 条事件。需要统一截止日期时选 `--fixed-end`。归档源码和当前程序的 Meta 可能不同，跨设备字体也可能影响预览哈希。重建历史归档时应在独立目录使用该版 Meta 内的程序和输入。
+
+在 TOAW IV 4.1.0.40 的测试中，原生版两个玩家方向均完成至少 24 回合。期限版仅有双方电脑完成 24 回合的记录。两方五轨的证据来自多条分支，部分使用了读档换方或调整部署的诊断副本。详见 [验收方法](SCE.md#验收)。原始存档与验收表只保存在本地。
 
 ## 版本和本地输出
 
