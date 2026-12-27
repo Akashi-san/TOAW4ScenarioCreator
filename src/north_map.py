@@ -50,6 +50,7 @@ class Region:
         self.term={}
         self.meta=[]
         self.geography()
+        self.borders()
         self.network()
         self.landscape()
     def xy(self,i):return divmod(int(i),H)
@@ -106,6 +107,36 @@ class Region:
             row[40],row[42]=48,12
             if i in self.land:
                 row[43]=sum(1<<d for d,j in enumerate(self.nb[i]) if j in self.land and ((i in self.red)!=(j in self.red)))
+    def borders(self):
+        # b43 is the permanent border mask. b39 controls whether the two
+        # adjacent cells also constitute a hostile front.
+        boundary=sh.line_merge(sh.union_all([g for _,g in features('denmark-border')]))
+        coords=list(boundary.coords)
+        if coords[0][0]>coords[-1][0]:
+            coords.reverse()
+        north=sh.Polygon(coords+[(800000,coords[-1][1]),(800000,6200000),(300000,6200000),(300000,coords[0][1])])
+        self.denmark=set(map(int,np.flatnonzero(sh.contains_xy(north,*self.points.T)))) & self.land
+        self.border_edges=[]
+        for i in sorted(self.land):
+            for d,j in enumerate(self.nb[i]):
+                if j not in self.land or j<=i:
+                    continue
+                if (i in self.red)!=(j in self.red):
+                    for k in (i,j):
+                        self.a[k][37]=max(80,self.a[k][37])
+                    kind='FRG-DDR'
+                elif (i in self.denmark)!=(j in self.denmark) and boundary.distance(sh.Point(self.points[i]))<=5000:
+                    if i in self.red or j in self.red:
+                        raise ValueError('Unexpected Danish ownership')
+                    self.a[i][43]|=1<<d
+                    self.a[j][43]|=1<<((d+3)%6)
+                    kind='FRG-DK'
+                else:
+                    continue
+                self.border_edges.append([kind,*self.xy(i),*self.xy(j),d,self.a[i][37],self.a[j][37]])
+        if self.loc['Tonder'] not in self.denmark or self.loc['Flensburg'] in self.denmark:
+            raise ValueError('Check the Danish land boundary')
+
     def network(self):
         lines=[(edge.HYDRO,'Kiel',line(canal)),(edge.HYDRO,'Trave',line([(10.34,53.83),(10.69,53.87),(10.90,53.96)])),
                (edge.HYDRO,'Eider',line([(9.69,54.32),(9.4,54.31),(9.19,54.35),(8.86,54.28)]))]
@@ -162,6 +193,7 @@ class Region:
             for k in [5,8,12,14,15,27]:
                 if self.a[i][k]:self.a[i][k]=sum(1<<d for d,j in enumerate(self.nb[i]) if j<0 or self.a[j][k]) or 64
     def export(self,doc,out):
+        table(out/'Borders.csv','Border X Y OtherX OtherY Direction Fort OtherFort',self.border_edges)
         m=doc.find('MAP')
         m.clear()
         m.attrib.update(version='100',minx='0',miny='0',maxx=str(W-1),maxy=str(H-1),offsetx='0',offsety='0')

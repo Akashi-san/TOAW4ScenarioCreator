@@ -1,0 +1,32 @@
+Country,Service,Color,Family,Mark,Basis
+CN,army,39,黄,红,官渡简报及 Taiwan 2016
+CN,navy,37,黄,蓝,官渡简报及 Taiwan 2016
+CN,air,38,黄,灰,官渡简报及 Taiwan 2016
+CN,missile,35,黄,黄,官渡简报及 Taiwan 2016
+CN,armed_police,36,黄,橄榄,官渡简报及 Project Kuo-Kuang 62
+US,army,15,绿,灰,官渡简报及 Beijing 2012
+US,marines,17,绿,浅蓝,官渡简报/编号借 Project Kuo-Kuang 62 浅蓝
+US,air,16,绿,黑,官渡简报/编号借 Kuwait 91 黑
+US,navy,19,绿,蓝,官渡简报及 Project Kuo-Kuang 62
+US,special,18,绿,红,官渡简报/编号借 Project Kuo-Kuang 62 红
+FRG,army,10,灰,白,官渡德国及 Beijing 2012
+FRG,territorial,12,灰,蓝,本土军单列色号，标志色为预览近似
+DDR,militia,103,黑,灰,沿用东德地面底色
+FRG,air,11,灰,黑,同底扩展·暂定
+FRG,navy,13,灰,灰绿,同底扩展·暂定
+RU,army,24,深红,红,官渡俄罗斯/编号参考 The Next War 1979
+RU,air,22,深红,金,官渡俄罗斯/编号参考 NATO-Warsaw Pact 78
+RU,navy,21,深红,黑,官渡俄罗斯/编号参考 NATO-Warsaw Pact 78
+SU,army,24,深红,红,The Next War 1979 与官渡俄罗斯类比
+SU,air,22,深红,金,NATO-Warsaw Pact 78 苏军航空兵
+SU,navy,21,深红,黑,官渡俄罗斯海军类比·暂定
+PL,army,91,鲜红,白,按作者要求统一为波军登陆部队配色
+PL,air,94,鲜红,黑,同底扩展·暂定
+DDR,army,103,黑,灰,NATO-Warsaw Pact 78 东德陆军
+DDR,border,103,黑,灰,东德陆军类比·暂定
+DDR,air,101,黑,红,NATO-Warsaw Pact 78 东德空军
+DDR,navy,102,黑,褐灰,同底扩展·暂定
+DK,army,26,浅蓝,白,The Next War 1979 丹麦
+DK,air,25,浅蓝,深蓝,同底扩展·暂定
+FRG,border,14,灰,红,联邦边防军同底扩展·暂定
+PL,marines,91,鲜红,白,登陆部队同底扩展·暂定

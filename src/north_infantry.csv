@@ -1,0 +1,10 @@
+Country,First,Last,Service,Kind,Formation,Spec,Primary,LMG,Disposable,Launcher,Basis
+SU,1989,1989,,,,,assault,,,,按本项目1989年华约AK系列主武器约定
+PL,1989,1989,,,,,assault,,,,按本项目1989年华约AK系列主武器约定（含假想动员部队）
+DDR,1989,1989,border,,,,assault,,,,东德边防按华约AK系列假设
+DDR,1989,1989,militia,,,,assault,,,,动员工人战斗队按AK类武器折算，不额外赋予班内反坦克火力
+FRG,1989,1989,territorial,,,,automatic,,,,西德本土军按自动步枪为主，沿用原分档
+FRG,1989,1989,army,,,,automatic,,,,北德测试假设：野战及本土军按自动步枪为主，地方动员部队待逐部核实
+DK,1989,1989,army,,,,automatic,,,,北德测试假设：日德兰师按自动步枪为主
+US,1989,1989,army,,,,assault,,,,北德测试假设：装甲师配属步兵及侦察组按突击步枪为主
+FRG,1989,1989,border,,,,automatic,,,,联邦边防军沿用西德自动步枪假设，具体装备待核实

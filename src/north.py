@@ -15,11 +15,59 @@ def table(path,head,rows):
         w.writerow(head.split())
         w.writerows(rows)
 
+def check_counter_ids(doc, image):
+    for force in doc.findall('OOB/FORCE'):
+        side = int(force.get('ID')) - 1
+        for unit in force.findall('FORMATION/UNIT'):
+            slot = side * 10000 + int(unit.get('ID')) - 1
+            packed, = sce.read(image, sce.UNIT + slot * 500 + 408, 1)
+            if divmod(packed, 128) != (int(unit.get('COLOR')), sce.icon(unit)):
+                raise ValueError(f'Counter color or icon mismatch in slot {slot}')
+
+
+def check_dispositions(doc, image):
+    """Compare every formation objective and deployment with the compiled slots."""
+    from .scenario_rules import FLAGS
+    for side, force in enumerate(doc.findall('OOB/FORCE')):
+        flag = FLAGS[force.get('NAME')]
+        if int(force.get('flag')) != flag or sce.read(image, sce.FORCE+64*side+60, 1) != (flag,):
+            raise ValueError('Force flag mismatch')
+        for form in force.findall('FORMATION'):
+            off = sce.FORM + 6140*(side*2000+int(form.get('ID'))-1)
+            if sce.read(image,off+164)[0] != sce.ORDERS.index(form.get('ORDERS')):
+                raise ValueError(f'Order mismatch: {form.get("NAME")}')
+            for track in form.findall('OBJECTIVES'):
+                base = off + 176 + 12*99*(int(track.get('TRACK'))-1)
+                for j, node in enumerate(track):
+                    xy = int(node.get('X')), int(node.get('Y'))
+                    if sce.read(image, base+12*j, 2) != xy:
+                        raise ValueError(f'Objective mismatch: {form.get("NAME")}/{j+1}')
+            for unit in form.findall('UNIT'):
+                slot = sce.UNIT + 500*(side*10000+int(unit.get('ID'))-1)
+                packed_name = bytes(image[slot:slot+20]).split(b'\0',1)[0].decode('cp1252')
+                if packed_name != unit.get('NAME'):
+                    raise ValueError(f'Unit name mismatch: {unit.get("NAME")}')
+                expected = tuple(int(unit.get(k, 999)) for k in ('X','Y','STATUS','GOINGTOX','GOINGTOY'))
+                if sce.read(image, slot+444, 3) + sce.read(image, slot+460, 2) != expected:
+                    raise ValueError(f'Deployment mismatch: {unit.get("NAME")}')
+
+
+def source_files(extras):
+    items=[SHELL,FIX,Path('src/sce.py'),Path('src/sce_icons.py'),Path('src/north.py'),
+           Path('src/map_export.py'),Path('src/source_archive.py'),Path('atlas.py'),*extras]
+    regional = any(p.name == 'north_region.py' for p in extras)
+    if regional:
+        items.extend([Path('src/counter_colors.py'), Path('src/counter_colors.csv'), Path('src/north_colors.py'),
+                      Path('src/cold_war_oob.py'), Path('COLD_WAR_OOB.md'),
+                      Path('src/infantry.py'), Path('src/north_infantry.py'), Path('src/north_infantry.csv'),
+                      Path('src/scenario_rules.py'), Path('src/scenario_review.py'), Path('src/designations.py')])
+    return items
+
 def save(doc,out,extras=()):
     title=doc.find('HEADER').get('name')
     gam=out/(title+'.gam')
-    items=[SHELL,FIX,Path('src/sce.py'),Path('src/sce_icons.py'),Path('src/north.py'),
-           Path('src/map_export.py'),Path('src/source_archive.py'),Path('atlas.py'),*extras]
+    items=source_files(extras)
+    regional=any(p.name=='north_region.py' for p in extras)
     sources=[dict(local=p.as_posix(),path=p.as_posix(),title=p.name) for p in items]
     ET.indent(doc,space='\t')
     pair=save_pair(gam,'<?xml version="1.0" encoding="utf-8"?>\n'+ET.tostring(doc,encoding='unicode'),sources=sources)
@@ -27,6 +75,11 @@ def save(doc,out,extras=()):
     assert [x.tag for x in m]==['MAP']
     assert ET.canonicalize(ET.tostring(m[0]),strip_text=True)==ET.canonicalize(ET.tostring(doc.find('MAP')),strip_text=True)
     image=sce.build(sce.load(SHELL),ET.parse(gam).getroot())
+    check_counter_ids(doc, image)
+    if regional:
+        from .north_infantry import check_equipment
+        check_equipment(doc, image)
+        check_dispositions(doc, image)
     report=sce.publish(gam.with_suffix('.sce'),image,m[0])
     report['title']=title
     print(report)
@@ -93,16 +146,17 @@ def lab(mode):
 
 def occupation_probe():
     """Test copy only. Clear the trigger hex and its ring, preserve every event and objective."""
-    from .north_region import init, Army, rows
+    from .north_region import init, Army, plans_and_events
     from .north_map import Region
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         m=Region()
         doc=init()
-        m.export(doc,Path(tmp))
         a=Army(doc,m,Path(tmp))
-        for row in rows('formations'):a.formation(row)
+        m.export(doc,Path(tmp))
+        for row in a.roster:a.formation(row)
         a.finish()
+        plans_and_events(doc,m,Path(tmp))
     head=doc.find('HEADER')
     head.set('name','Hamburg Probe')
     head.find('description').text=('DIAGNOSTIC COPY ONLY. Modified deployment near Schwerin. '
@@ -121,17 +175,38 @@ def occupation_probe():
 def main(argv):
     if not __debug__:raise SystemExit('Assertions required')
     p=argparse.ArgumentParser()
-    p.add_argument('mode',choices=['lab','gate','probe','build'])
+    p.add_argument('mode',choices=['lab','gate','probe','build','colors','infantry'])
     p.add_argument('version')
     p.add_argument('--fixed-end',action='store_true',
                    help='Build the optional 24-day cutoff variant. Default: native TOAW calendar.')
+    from .scenario_review import MODES
+    p.add_argument('--mode', dest='workflow', choices=MODES, help='Required for build')
+    p.add_argument('--approve', metavar='REVIEW', help='Previously reviewed two-step folder name')
     args=p.parse_args(argv)
+    if args.mode=='build' and not args.workflow:
+        p.error('请先选择制作模式 --mode one-step 或 --mode two-step')
+    if args.mode!='build' and args.workflow:
+        p.error('--mode applies only to build')
+    if args.approve is not None:
+        if args.workflow!='two-step' or not args.approve.isascii() or not args.approve.replace('-','').isalnum():
+            p.error('--approve requires two-step and a review folder name')
+        if not (ROOT/args.approve/'Review.json').is_file():
+            p.error('No such review')
     if args.fixed_end and args.mode!='build':p.error('--fixed-end applies only to build')
     if not args.version.isascii() or not args.version.replace('-','').isalnum():p.error('New version name required')
+    if args.mode == 'infantry':
+        from .north_infantry import report
+        report(ROOT/args.version)
+        return
+    if args.mode == 'colors':
+        from .north_colors import report
+        report(ROOT/args.version)
+        return
     required = [SHELL, FIX]
     if args.mode in ('build', 'probe'):
         required.extend(ROOT/'inputs'/name for name in (
-            'places.csv', 'formations.csv', 'plans.csv', 'land.geojson', 'lakes.geojson',
+            'places.csv', 'formations.csv', 'plans.csv', 'orders.json', 'designations.csv', 'land.geojson', 'lakes.geojson',
+            'denmark-border.geojson', 'narrative.json', 'Briefing.bmp', '照片来源.md',
             'rivers_lake_centerlines.geojson', 'roads.geojson', 'railroads.geojson'))
     missing = [str(path) for path in required if not path.is_file()]
     if missing:
@@ -150,7 +225,8 @@ def main(argv):
         save(occupation_probe(),out,extra+sorted(INPUT.glob('*.*')))
     else:
         from .north_region import build
-        build(out,fixed_end=args.fixed_end)
+        build(out,workflow=args.workflow,approved=ROOT/args.approve if args.approve else None,
+              fixed_end=args.fixed_end)
     with (out/'SHA256SUMS').open('x',encoding='utf8') as f:
         for path in sorted(out.rglob('*')):
             if path.is_file() and path.name!='SHA256SUMS':

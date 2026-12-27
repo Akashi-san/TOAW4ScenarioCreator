@@ -1,8 +1,12 @@
 # TOAW4ScenarioCreator · TOAW IV 地图与剧本
 
-冻结版本 `atlas-sce-v1.0` 支持地图生成、GAM/MML 成对导出、双方 OOB、补给和增援、事件控制的五轨计划，以及实验性 SCE 151 写入。北德流程把上述步骤串联起来。新地区仍需单独设计投影、地形、编制和事件。
+冻结版本 `atlas-sce-v1.1` 支持地图生成、GAM/MML 成对导出、双方 OOB、补给和增援、事件控制的五轨计划，以及实验性 SCE 151 写入。北德流程把上述步骤串联起来。新地区仍需单独设计投影、地形、编制和事件。
 
 使用 baseline/ 中的 GAM、MML 和 HTML 预览无需安装 Python。开发使用 Python 3.12 和 requirements.txt。离线生成无需启动游戏，实机验收需要 TOAW IV。
+
+## 本版变更
+
+相对 `atlas-sce-v1.0`，本版加入一步制作与两步审阅、双方五轨图、分队编制汇总、兵牌与番号校验、动员守备、边境筑垒、投送检查和同名 BMP 交付。详见 [冷战编制规则](COLD_WAR_OOB.md) 与 [剧本工作流](SCE.md)。旧版代码可通过原标签查阅。
 
 ## 验证冻结版
 
@@ -20,27 +24,47 @@ python -m unittest discover -s tests -v
 
 用 `python atlas.py sce --help` 查看参数。[SCE 写入说明](SCE.md) 列出底稿要求、地图尺寸、双方 OOB、事件和复核方法。仅有 MML 时生成地图底稿。具备受支持的完整 GAM 和指定 SCE 底稿时，可以直接生成新开局剧本。编辑器导入仍可使用。
 
+## 冷战部队番号
+
+查证冷战华约部队时先查 [Michael Holm 的编制与战斗序列资料库](https://www.ww2.dk/new/newindex.htm)，按战役日期逐级核对，保留团营和航空兵分队的完整出处。见 [番号考证](SCE.md#番号考证)。仅核对规则和本地输入时可运行 `python -m unittest discover -s tests -p test_designations.py -v`，无需生成剧本。
+
+## 步兵班、侦察组与补充池
+
+运行 `python atlas.py north infantry v03` 可用当前规则只读核查北德归档中的装备、侦察组与双方补充池，不生成剧本。将 v03 改为 v02 可核查原生版。此命令需要该版本的 GAM、SCE 和 Meta。规则与例外见 [步兵装备判读](SCE.md#步兵装备判读)。专项测试可用 `python -m unittest discover -s tests -p test_infantry.py -v`。
+
+## 兵牌配色审查
+
+可用 `python atlas.py north colors v03` 只读检查旧版配色，前提是在 out/Hamburg/v03 保留该版完整交付和 Meta。配色按国家和军种维护，详见 [兵牌配色](SCE.md#兵牌配色)。当前规则仍在校对，历史成品沿用原样。
+
+## 剧本制作模式
+
+先按用户指定的模式工作。未指定时先问用户，等答复再制作。仅做引擎维护、归档核查或单独地图时无需选择。
+
+两步模式先生成审阅目录，打开其中的 HTML 检查地图、编队、代表算子及全表。切换五案时红蓝双方同图显示，点击编队名可单独核查路径，驻场航空兵仅画驻场。把摘要和页面交给用户。修改输入后用新目录再次审阅。用户明确批准本次编制与路径后，才用 `--approve` 指定审阅目录名，在另一新目录完成事件和正式输出。程序比对审阅文件、源码、输入与期限选项的 SHA-256，变化则拒绝继续。批准参数由操作者根据用户答复填写。一步模式直接制作并随成品提供相同材料。
+
 ## 北德剧本
 
 在本地交付的 Meta 中找到以下三个路径，按原层级恢复到仓库根目录。只补充缺失的输入，已有文件先核对来源清单和哈希。保留当前仓库的 atlas.py 和 src/。
 
 - `out/Lab1224/Event Lab L.sce` 为经过校验的二进制底稿。
 - `out/SCE-v12/Cedar Plain 1943 5km v01/Cedar Plain.gam` 为 XML 底稿。
-- `out/Hamburg/inputs/` 包括地理图层、地名、编队、计划表和设计依据。仅 lab、gate 两组实验可以省略该目录。
+- `out/Hamburg/inputs/` 包括地理图层、地名、编队、计划表和设计依据。请从匹配本版的本地交付恢复完整目录，特别是 `orders.json`、`designations.csv`、`denmark-border.geojson`、`narrative.json`、`Briefing.bmp` 和 `照片来源.md`。旧归档可能缺少其中部分文件。跨设备时私下另行复制，详见 [指挥、边防与投送](SCE.md#指挥边防与投送)。仅 lab、gate 两组实验可以省略该目录。
 
 全部命令离线运行，每次使用新的版本名，结果写入 `out/Hamburg/<版本名>/`。
 
 |命令|结果|
 |---|---|
-|`python atlas.py north build native-test`|默认版 Hamburg 1989，复现 v02，标称 24 回合，按原生规则结算|
-|`python atlas.py north build fixed-test --fixed-end`|期限对照版 Hamburg 1989 v03，进入第 25 日时触发结束事件|
+|`python atlas.py north build review-a --mode two-step`|两步模式，先交审阅包并停下|
+|`python atlas.py north build approved-a --mode two-step --approve review-a`|收到批准后复核并正式制作|
+|`python atlas.py north build native-test --mode one-step`|一步制作，按原生规则结算|
+|`python atlas.py north build fixed-test --mode one-step --fixed-end`|期限对照版 Hamburg 1989 Fixed，进入第 25 日时触发结束事件|
 |`python atlas.py north lab lab-test`|固定回合和占领状态对照|
 |`python atlas.py north gate gate-test`|相邻格实际占领、同条件事件冲突对照|
-|`python atlas.py north probe probe-test`|施韦林占领实验，变更部署，保留 v02 的 41 条事件和所有目标，仅供诊断|
+|`python atlas.py north probe probe-test`|施韦林占领实验，变更部署，保留当前原生方案的事件和目标，仅供诊断|
 
-两种正式构建共用日历、地图、编制、目标、补给及首 41 条事件。需要统一截止日期时选 `--fixed-end`。归档源码和当前程序的 Meta 可能不同，跨设备字体也可能影响预览哈希。重建历史归档时应在独立目录使用该版 Meta 内的程序和输入。
+两种正式构建共用日历、地图、编制、目标、补给和基础事件。`--fixed-end` 会追加固定截止事件，并采用对应的简报结尾。归档源码和当前程序的 Meta 可能不同，跨设备字体也可能影响预览哈希。重建历史归档时应在独立目录使用该版 Meta 内的程序和输入。
 
-在 TOAW IV 4.1.0.40 的测试中，原生版两个玩家方向均完成至少 24 回合。期限版仅有双方电脑完成 24 回合的记录。两方五轨的证据来自多条分支，部分使用了读档换方或调整部署的诊断副本。详见 [验收方法](SCE.md#验收)。原始存档与验收表只保存在本地。
+以下实机结果只适用于历史归档。此前在 TOAW IV 4.1.0.40 的测试中，原生版两个玩家方向均完成至少 24 回合。期限版仅有双方电脑完成 24 回合的记录。两方五轨的证据来自多条分支，部分使用了读档换方或调整部署的诊断副本。详见 [验收方法](SCE.md#验收)。原始存档与验收表只保存在本地。
 
 ## 版本和本地输出
 

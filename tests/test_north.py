@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 from src import sce,coast,edge_terrain
 from src.north import FIX, SHELL, lab, ROOT
 
-@unittest.skipUnless(SHELL.is_file() and FIX.is_file() and (ROOT/'inputs/formations.csv').is_file(),
+@unittest.skipUnless(SHELL.is_file() and FIX.is_file() and (ROOT/'inputs/formations.csv').is_file() and (ROOT/'inputs/orders.json').is_file() and (ROOT/'inputs/designations.csv').is_file(),
                      'Local test inputs required (see README.md)')
 class NorthernPassage(unittest.TestCase):
     def test_schwerin_diagnostic_preserves_plans(self):
@@ -40,7 +40,7 @@ class NorthernPassage(unittest.TestCase):
         self.assertEqual(changes,[('60,40',39,0,1)])
 
     def test_native_last_turn(self):
-        self.assertEqual(len(self.doc.findall('EVENTS/EVENT')),41)
+        self.assertEqual(len(self.doc.findall('EVENTS/EVENT')),53)
         self.assertEqual(self.doc.findall('EVENTS/EVENT[@EFFECT="End normal"]'),[])
         self.assertEqual(self.doc.find('CALENDAR').get('finalTurn'),'23')
         self.assertEqual(self.doc.find('HEADER').get('name'),'Hamburg 1989')
@@ -53,7 +53,7 @@ class NorthernPassage(unittest.TestCase):
         self.assertEqual(fixed.find('CALENDAR').attrib,self.doc.find('CALENDAR').attrib)
         self.assertEqual([e.attrib for e in fixed.find('EVENTS')][:-1],
                          [e.attrib for e in self.doc.find('EVENTS')])
-        image=bytearray(sce.EVENT+180*42)
+        image=bytearray(sce.EVENT+180*len(fixed.find('EVENTS')))
         sce.write_events(image,fixed,(80,60))
         final=fixed.findall('EVENTS/EVENT[@EFFECT="End normal"]')
         self.assertEqual(len(final),1)
@@ -62,16 +62,17 @@ class NorthernPassage(unittest.TestCase):
                          (3,0,0,0,10000,24,100,0,4,10))
     @classmethod
     def setUpClass(cls):
-        from src.north_region import Region, Army, init, rows
+        from src.north_region import Region, Army, init, plans_and_events
         cls.work=TemporaryDirectory()
         cls.addClassCleanup(cls.work.cleanup)
         cls.base=sce.load(SHELL)
         cls.map=Region()
         cls.doc=init()
-        cls.map.export(cls.doc,Path(cls.work.name))
         cls.army=Army(cls.doc,cls.map,Path(cls.work.name))
-        for row in rows('formations'):cls.army.formation(row)
+        cls.map.export(cls.doc,Path(cls.work.name))
+        for row in cls.army.roster:cls.army.formation(row)
         cls.army.finish()
+        plans_and_events(cls.doc,cls.map,Path(cls.work.name))
         cls.data=sce.build(cls.base,cls.doc)
     def test_five_routes(self):
         routes={}
@@ -111,13 +112,64 @@ class NorthernPassage(unittest.TestCase):
                 if r[43]>>d&1:
                     self.assertGreaterEqual(j,0)
                     self.assertTrue(grid.a[j][43]>>((d+3)%6)&1)
+    def test_allied_boundary_and_fortified_front(self):
+        from collections import Counter
+        self.assertEqual(Counter(r[0] for r in self.map.border_edges),
+                         {'FRG-DK':24, 'FRG-DDR':103})
+        for name,x,y,u,v,d,*_ in self.map.border_edges:
+            a,b = self.map.a[x*60+y],self.map.a[u*60+v]
+            self.assertTrue(a[43] & (1<<d) and b[43] & (1<<((d+3)%6)))
+            if name == 'FRG-DK':
+                self.assertEqual((a[39],b[39],a[37],b[37]), (1,1,0,0))
+            else:
+                self.assertNotEqual(a[39],b[39])
+                self.assertGreaterEqual(min(a[37],b[37]),80)
+
+    def test_mobilization_and_home_guards(self):
+        days=[]
+        for side,force in enumerate(self.doc.findall('OOB/FORCE'),1):
+            for form in force.findall('FORMATION'):
+                for unit in form.findall('UNIT'):
+                    rule=self.army.colors[side,int(unit.get('ID'))]
+                    if unit.get('ICON')!='Headquarters':
+                        self.assertNotIn('/',unit.get('NAME'))
+                    if rule.country=='PL' and rule.service!='air':
+                        self.assertEqual(rule.id,91)
+                    if rule.service=='territorial':
+                        self.assertEqual(rule.id,12)
+                        self.assertIn(int(unit.get('ENTRY')),(2,3,4))
+                    if rule.service!='militia':continue
+                    self.assertEqual((unit.get('STATUS'),unit.get('ICON'),form.get('ORDERS')),
+                                     ('1','Garrison','Garrison'))
+                    days.append(int(unit.get('ENTRY')))
+                    slot=sce.FORM+6140*((side-1)*2000+int(form.get('ID'))-1)
+                    self.assertEqual(sce.read(self.data,slot+164),(11,))
+                    for track in form.findall('OBJECTIVES'):
+                        self.assertEqual(len(track),1)
+                        for k in ('X','Y'):
+                            self.assertEqual(track[0].get(k),unit.get('GOINGTO'+k))
+        self.assertEqual(sorted(days),[2,2,3,3,4,4,5,5,6,7])
+
+    def test_scenario_text_roundtrip(self):
+        for i,key in enumerate(('description','outcomesWin','outcomesLose','outcomesDraw')):
+            text=self.doc.findtext('HEADER/'+key)
+            self.assertTrue(text.isascii() and len(text)>200)
+            self.assertEqual(sce.text(self.data,292+i*16384,16384),text)
+        for i,event in enumerate(self.doc.find('EVENTS')):
+            news=event.get('NEWS','')
+            self.assertEqual(sce.text(self.data,sce.EVENT+i*180+48,78),news)
+            if event.get('EFFECT').endswith(' track'):
+                self.assertFalse(news)
+            if 'occupies' in event.get('TRIGGER'):
+                self.assertTrue(news)
+
     def test_fresh_formation_and_unit_slots(self):
-        self.assertEqual(sce.read(self.data,66008,2),(122,117))
-        self.assertEqual(sce.audit_links(self.data,(80,60)),(139,100))
+        self.assertEqual(sce.read(self.data,66008,2),(139,125))
+        self.assertEqual(sce.audit_links(self.data,(80,60)),(124,140))
         self.assertEqual(sce.read(self.data,sce.CAL,8),(2,0,0,8,1988,0,23,1))
-        self.assertEqual(len(self.army.units),239)
-        self.assertEqual(len(self.army.equipment),1062)
-        self.assertEqual(len({(u[0],u[4]) for u in self.army.units}),239)
+        self.assertEqual(len(self.army.units),264)
+        self.assertEqual(len(self.army.equipment),1305)
+        self.assertEqual(len({(u[0],u[2],u[4]) for u in self.army.units}),264)
         for s,uid,n,key,name,actual,full in self.army.equipment:
             off=sce.UNIT+500*((s-1)*10000+uid-1)+20+16*(n-1)
             self.assertEqual(sce.read(self.data,off,4),(key,actual,full,0))
