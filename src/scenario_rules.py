@@ -6,8 +6,17 @@ from . import sce
 COMMAND = {'Battalion': 2, 'Regiment': 2, 'Brigade': 2, 'Division': 4, 'Corps': 8,
            'Army': 16, 'Army Group': 32, 'Theater': 32, 'Supreme Command': 32}
 FLAGS = {'Warsaw Pact': 105, 'NATO': 114}
+FORMATION_HQ_ICON = 0
+HIGHER_HQ_ICON = 1
 PREPARED = 4
 MIN_ENTRENCHMENT = 50
+
+
+def headquarters_icon(size):
+    """Preserve the quartered mark for corps and higher headquarters."""
+    if size not in COMMAND:
+        raise ValueError(f'Unknown HQ echelon: {size}')
+    return HIGHER_HQ_ICON if size in ('Corps', 'Army', 'Army Group', 'Theater', 'Supreme Command') else FORMATION_HQ_ICON
 
 
 def headquarters(size, index):
@@ -131,3 +140,24 @@ def check_supply_map(doc, points):
             seen.add((s,x,y))
     if set(points) != seen or {s for s,x,y in seen} != {1,2}:
         raise ValueError('Missing or extra preview supply points')
+
+def check_fire_screen(units, neighbors, front=()):
+    """Return unscreened (side, id) pairs for deployed (side, id, hex, role) rows.
+
+    Role is fire for artillery or SSM, screen for line combat troops, other otherwise.
+    front is a set of (side, hex) from the designer's terrain review.
+    """
+    rows = list(units)
+    occupied = {(s, k) for s, _, k, _ in rows}
+    guards = {(s, k) for s, _, k, role in rows if role == 'screen'}
+    return [(s, uid) for s, uid, k, role in rows
+            if role == 'fire' and (s, k) not in guards and
+            ((s, k) in front or any((3-s, q) in occupied for q in neighbors(k)))]
+
+
+def check_major_ferry(available, points_per_team):
+    """Use a measured per-team estimate for the selected equipment only."""
+    estimate = available * points_per_team
+    if available <= 0 or points_per_team <= 0 or estimate <= 10:
+        raise ValueError('Estimated Major Ferry must exceed 10 percent')
+    return estimate

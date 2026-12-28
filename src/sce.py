@@ -158,9 +158,14 @@ def reset_events(b):
     put(b, 66020, 0)
 
 
+def scenario_text(value):
+    """The game's briefing pane expects CRLF, including blank lines."""
+    return value.replace('\r\n', '\n').replace('\r', '\n').replace('\n', '\r\n')
+
+
 def header(b, title, description, forces):
     name(b, 20, 256, title, 63)
-    name(b, 292, 16384, description)
+    name(b, 292, 16384, scenario_text(description))
     for i in range(1, 4):
         name(b, 292+16384*i, 16384, '')
     for side, f in enumerate(forces):
@@ -528,7 +533,7 @@ def build(base, root, bindings=None, scale=None, title=None, *, gun_pack=None):
                 'HEADER and OOB force names differ')
         header(b,h.attrib['name'],(h.findtext('description') or '').strip(),forces)
         for i,key in enumerate(('outcomesWin','outcomesLose','outcomesDraw'),1):
-            name(b,292+16384*i,16384,(h.findtext(key) or '').strip())
+            name(b, 292+16384*i, 16384, scenario_text((h.findtext(key) or '').strip()))
         name(b,66052,30,'')
         settings(b,root,dims)
         events = write_events(b,root,dims)

@@ -154,7 +154,7 @@ class NorthernPassage(unittest.TestCase):
         for i,key in enumerate(('description','outcomesWin','outcomesLose','outcomesDraw')):
             text=self.doc.findtext('HEADER/'+key)
             self.assertTrue(text.isascii() and len(text)>200)
-            self.assertEqual(sce.text(self.data,292+i*16384,16384),text)
+            self.assertEqual(sce.text(self.data,292+i*16384,16384),text.replace('\n', '\r\n'))
         for i,event in enumerate(self.doc.find('EVENTS')):
             news=event.get('NEWS','')
             self.assertEqual(sce.text(self.data,sce.EVENT+i*180+48,78),news)

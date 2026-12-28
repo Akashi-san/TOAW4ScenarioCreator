@@ -37,6 +37,17 @@ def example():
 
 
 class Writer(unittest.TestCase):
+    def test_scenario_line_endings(self):
+        raw = 'HQ\r\nA\n\nB\rC'
+        expected = 'HQ\r\nA\r\n\r\nB\r\nC'
+        self.assertEqual(s.scenario_text(raw), expected)
+        self.assertEqual(s.scenario_text(expected), expected)
+        buf = bytearray(66000)
+        s.header(buf, 'Title', raw, [])
+        self.assertEqual(s.text(buf, 292, 16384), expected)
+        with self.assertRaises(ValueError):
+            s.header(buf, 'Title', 'x' * 16381 + '\nY', [])
+
     @classmethod
     def setUpClass(cls):
         cls.data = bytearray(s.SIZE)

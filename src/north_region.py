@@ -410,7 +410,7 @@ class Army:
             u=ET.SubElement(a,'UNIT',ID=str(uid),NAME=name,ICON=ic,COLOR=str(color),SIZE=size,EXPERIENCE='untried',
                           CHARACTERISTICS='80000000',PROFICIENCY=str(prof),READINESS=str(90 if turn==1 else 76),
                           SUPPLY='100',EMPHASIS='Limit Losses',REPLACEMENTPRIORITY='2')
-            if ic=='Headquarters':u.set('ICONID','0')
+            if ic=='Headquarters':u.set('ICONID',str(policy.headquarters_icon(size)) if k=='HQ' else '0')
             if ic=='Antitank':u.set('ICONID','14')
             if turn==1:
                 u.attrib.update(X=str(x),Y=str(y),STATUS='3' if s==2 and role not in ('air','sea') else '8')
