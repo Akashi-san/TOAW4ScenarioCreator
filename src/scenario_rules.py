@@ -106,3 +106,28 @@ def validate_transfer(m, row, route, capacity):
         connected = flood(m.nb, m.access.deep, m.nb[origin])
         if not connected.keys() & set(m.nb[route[1]]):
             raise ValueError('Landing ports lack a continuous deep-water path')
+
+
+def check_engineer_icons(primary, secondary, *, major_ferry=False, hq_engineers=False):
+    """Enforce roles on new designs only. Do not reinterpret existing OOBs."""
+    if hq_engineers and (primary != 'Headquarters' or secondary not in ('Engineer','Ferry Engineer')):
+        raise ValueError('Engineer HQ requires a secondary engineer icon')
+    if major_ferry and (secondary if primary == 'Headquarters' else primary) != 'Ferry Engineer':
+        raise ValueError('Use Ferry Engineer for major ferry units')
+
+
+def check_supply_map(doc, points):
+    """Verify the preview against the GAM. Require an explicit strength in new designs."""
+    cells = {n.get('loc'): sce.cell(n) for n in doc.findall('MAP/CELL')}
+    seen = set()
+    for s, f in enumerate(sce.sides(doc,'SUPPLIES'),1):
+        for _, p in sce.rows(f,'NODE',499):
+            x,y,value = (int(p.get(k)) for k in ('x','y','supply'))
+            row = cells.get(f'{x},{y}')
+            if row is None or row[39] != s-1 or not 1 <= value <= 250 or (s,x,y) in seen:
+                raise ValueError('Invalid supply point or controller')
+            if points.get((s,x,y)) != value:
+                raise ValueError('Preview supply mismatch')
+            seen.add((s,x,y))
+    if set(points) != seen or {s for s,x,y in seen} != {1,2}:
+        raise ValueError('Missing or extra preview supply points')

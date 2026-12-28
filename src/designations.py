@@ -35,6 +35,11 @@ def load(path, roster, when, countries):
             name = row['Short']
             if None in row or not all(v and v.strip() for v in row.values()):
                 raise ValueError(f'Incomplete evidence: {key}')
+            if row['Evidence'] == '待考' and name.endswith('?'):
+                # Normalize old research tables in memory, without changing the sources.
+                row['Short'] = name = name[:-1].rstrip()
+                if not name:
+                    raise ValueError(f'Empty unresolved designation: {key}')
             if date.fromisoformat(row['Date']) != when:
                 raise ValueError(f'Recheck designation for {when}: {key}')
             if row['Evidence'] not in EVIDENCE or row['Size'] not in SIZES:
@@ -44,8 +49,8 @@ def load(path, roster, when, countries):
             if (('/' in name and key[2].split(':')[-1]!='HQ') or not name.isascii() or not name.isprintable() or name.strip() != name or
                     len(name)>16 or (form['Side'],form['Name'],name.casefold()) in names):
                 raise ValueError(f'Invalid or duplicate short name: {name}')
-            if row['Evidence'] == '待考' and '?' not in name:
-                raise ValueError(f'Mark unresolved names with ?: {key}')
+            if '?' in name or (row['Evidence'] == '待考' and any(c.isdigit() for c in name)):
+                raise ValueError(f'Use an unnumbered designation for an unresolved unit: {key}')
             for url in row['URL'].split():
                 parsed = urlsplit(url)
                 if parsed.scheme not in ('http','https') or not parsed.hostname:

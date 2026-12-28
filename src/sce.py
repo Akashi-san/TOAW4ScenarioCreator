@@ -499,10 +499,14 @@ def audit_links(b,dims):
     return len(deployed),len(pending)
 
 
-def build(base, root, bindings=None, scale=None, title=None):
+def build(base, root, bindings=None, scale=None, title=None, *, gun_pack=None):
     require(root.tag=='GAME','Expected GAME')
     m = unique(root,'MAP')
     b,dims = base_image(base,m)
+    if gun_pack is not None:
+        from .sce_guns import gun_variants
+        require(len(root)>1, 'Gun variants need a scenario')
+        gun_variants(b,*gun_pack)
     if len(root)==1:
         require(not bindings,'No OOB for bindings')
         forces = [ET.Element('FORCE',NAME=label,proficiency='100',supply='100',flag=flag)

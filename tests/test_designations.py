@@ -25,6 +25,17 @@ class HistoricalNames(unittest.TestCase):
             w.writerows(data)
         return ids.load(self.file,self.forms,date(1989,9,1),{'SU'})
 
+    def test_no_placeholder(self):
+        item=self.data[1]
+        item[7]='待考'
+        item[4]='Sapper'
+        self.load(self.data)
+        item[4]='Sapper?'
+        self.assertEqual(self.load(self.data)['SU','Division','1:MR']['Short'],'Sapper')
+        item[4]='Sapp?er'
+        with self.assertRaises(ValueError):
+            self.load(self.data)
+
     def test_names_survive_reordering(self):
         records=self.load(self.data[::-1])
         self.assertEqual(records['SU','Division','1:MR']['Short'],'723 MSP')
