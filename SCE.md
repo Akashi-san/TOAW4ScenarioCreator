@@ -163,6 +163,8 @@ SCE 151 当前 NEWS 字段共 78 字节，留一个终止符。逐条检查 ASCI
 
 ## 简报换行与编队 HQ 图标
 
-调用 scenario_rules.headquarters_icon(size)，依据实际 HQ 层级选牌。军、集团军、方面军及以上高级指挥部用 Headquarters 1（棋盘格），师旅团营编队指挥部用 Headquarters 0（字母 HQ）。按师旅级折算的独立支队用 0。通信单位借牌另审。显式设置 GAM ICONID，回读 SCE 主牌低七位、副牌和配色。旧剧本导入按原始明确编号保留。
+新编剧本按指挥职责显式传入 scenario_rules.headquarters_icon(size, role=...)。直接指挥作战编队的军部、集团军部等使用 formation（字母 HQ 0），除明确要求兼任专门勤务外不设副牌，使用 set_formation_hq 同时清理两个副牌字段。军区、方面军等上级指挥机关使用 higher（棋盘格 1）。指挥组数仍取实际层级。未传角色的旧调用保留冻结行为。通信单位借牌另审。显式设置 GAM ICONID，回读 SCE 主牌低七位、副牌和配色。旧剧本导入按原始明确编号保留。移除副牌不删除原有工程装备，未实测时不保证原有渡河能力。
+
+地图复核使用 src.network_review.inspect_network 分开检查 ROAD、RAIL、WATERWAY。unmatched 是缺少对边的方向，adjacent_ends 是彼此相邻却未连接的端点对，shore_ends 是未通水格的临水端点。后两类须对照时期、原图和水系判断。仅对已确认的格边调用 connect，保留两端原有等级，水上只允许水道延伸。再核对岸线、堆叠、目标、增援、可达海域及逐港路径。
 
 XML 解析可能将换行转换为 LF。在 SCE 写入边界将 description、outcomesWin、outcomesLose、outcomesDraw 的 CRLF、LF、CR 一律规范为 CRLF（0D 0A），空行是连续两对。转换后再验 ASCII 及每段最多 16383 字节，留一个终止符。逐段回读原始字节，检查无孤立 CR/LF 和重复 CR。不要改写单条 NEWS。实机另查选剧本界面和结局。

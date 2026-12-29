@@ -8,15 +8,48 @@ COMMAND = {'Battalion': 2, 'Regiment': 2, 'Brigade': 2, 'Division': 4, 'Corps': 
 FLAGS = {'Warsaw Pact': 105, 'NATO': 114}
 FORMATION_HQ_ICON = 0
 HIGHER_HQ_ICON = 1
+# Explicit roles, never inferred from display names or from a unit's posture.
+ROLE_ICONS = {
+    'garrison_division': 101,
+    'fortified_area': 101,
+    'internal_troops': 97,
+    'jet_fighter_bomber': 71,
+    'jet_front_bomber': 71,
+}
+
+
+def set_role_icon(unit, role):
+    """Apply a verified unit role without touching equipment, size or nationality."""
+    if role not in ROLE_ICONS:
+        raise ValueError(f'Unknown counter role: {role}')
+    code = ROLE_ICONS[role]
+    label, = (name for name, choices in sce.ICONS.items() if code in choices)
+    unit.set('ICON', label)
+    unit.set('ICONID', str(code))
+
+
 PREPARED = 4
 MIN_ENTRENCHMENT = 50
 
 
-def headquarters_icon(size):
-    """Preserve the quartered mark for corps and higher headquarters."""
+def headquarters_icon(size, *, role=None):
+    """Explicit role takes precedence. Preserve legacy scale defaults for frozen callers."""
     if size not in COMMAND:
         raise ValueError(f'Unknown HQ echelon: {size}')
-    return HIGHER_HQ_ICON if size in ('Corps', 'Army', 'Army Group', 'Theater', 'Supreme Command') else FORMATION_HQ_ICON
+    if role is None:
+        role = 'higher' if COMMAND[size] >= 8 else 'formation'
+    if role not in ('formation', 'higher'):
+        raise ValueError(f'Unknown HQ role: {role}')
+    return HIGHER_HQ_ICON if role == 'higher' else FORMATION_HQ_ICON
+
+
+def set_formation_hq(unit):
+    """Set the lettered command counter without retaining a specialist secondary."""
+    if unit.get('ICON') != 'Headquarters':
+        raise ValueError('Expected a headquarters')
+    unit.set('ICONID', str(headquarters_icon(unit.get('SIZE'), role='formation')))
+    for field in ('SECONDARYICON', 'SECONDARYICONID'):
+        unit.attrib.pop(field, None)
 
 
 def headquarters(size, index):
