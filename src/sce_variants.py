@@ -38,6 +38,14 @@ def install(image, database, specs):
                 or sce.text(image,parent,36) in ('','Spare Equipment')):
             raise ValueError('Invalid parent')
         block = bytearray(image[parent-64:parent+84])
+        if 'DF' in updates:
+            # The native editor mirrors surface ship defense in two derived
+            # fields. Other classes (e.g. tanks) can use a different second value.
+            if source not in range(1337, 1351) or not (
+                    sce.read(block, 28) == sce.read(block, 136) == sce.read(block, 144)):
+                raise ValueError('DF changes require a supported stock ship')
+            for offset in (136, 144):
+                sce.put(block, offset, sce.number(updates['DF'], 0, 65535))
         for key,value in updates.items():
             sce.put(block,4*FIELDS[key],sce.number(value,0,65535))
         if weapon_row(row) != block[:64]:

@@ -96,3 +96,32 @@ class Options(unittest.TestCase):
             self.assertEqual(sce.text(data,376,36),'New')
             self.assertEqual(data[:312],before[:312])
             self.assertEqual(data[460:],before[460:])
+
+    def test_ship_defense_caches(self):
+        data = bytearray(5000 * 156)
+        db = ET.Element('UNITS_DATABASE')
+        for i in range(5000):
+            ET.SubElement(db, 'ITEM_' + str(i))
+        for i, label in [(1, 'Other'), (1341, 'Ship'), (3000, 'Variant')]:
+            ET.SubElement(db[i], 'NAME').text = label
+            ET.SubElement(db[i], 'COUNTRY').text = 'Example'
+            sce.name(data, i * 156 + 64, 36, label if i != 3000 else 'Spare Equipment')
+        start = 3000 * 156
+        sce.name(data, start + 100, 28, 'Do not use')
+        for offset in (28, 136, 144):
+            sce.put(data, 1341 * 156 + offset, 120)
+        sce.put(data, 1341 * 156 + 140, 30)
+        def row(item):
+            if item is db[3000]:
+                result = bytearray(64)
+                sce.put(result, 28, 38)
+                return result
+            pos = int(item.tag[5:]) * 156
+            return data[pos:pos+64]
+        with patch.object(sce, 'SIZE', len(data)), patch.object(sce, 'EQ', 64), \
+                patch.object(sce_variants, 'weapon_row', side_effect=row):
+            with self.assertRaises(ValueError):
+                sce_variants.install(data, db, {3000: (1, {'DF': 38})})
+            sce_variants.install(data, db, {3000: (1341, {'DF': 38})})
+            self.assertEqual(sce.read(data, start + 136, 3), (38, 30, 38))
+            self.assertEqual(sce.read(data, 1341 * 156 + 136, 3), (120, 30, 120))
