@@ -193,9 +193,13 @@ SUPPORT = ('Internal Support', 'Army Support', 'Force Support', 'Free Support')
 LOSSES = ('Minimize Losses', 'Limit Losses', 'Ignore Losses')
 ORDERS = ('Defend', 'Attack', 'Secure', 'Screen', 'Static', 'Wait', 'Hold', 'Delay',
           'Independent', None, 'Advance', 'Garrison')
-TRIGGERS = {'1 occupies':1, '2 occupies':2, 'Turn':3, 'Event activated':6}
+TRIGGERS = {'1 occupies':1, '2 occupies':2, 'Turn':3, 'Event activated':6,
+            'Event cancelled':7, '1 uses nuclear':10, '2 uses nuclear':11,
+            'Variable value':14, 'Unit destroyed':15}
 EFFECTS = {'Victory 1+':1, 'Victory 2+':2, 'End normal':10, 'News only':11, 'Activate event':23,
-           'Force 1 track':62, 'Force 2 track':63}
+           'Cancel event':24, 'Nuclear OK 1':15, 'Nuclear OK 2':16,
+           'Variable +':58, 'Variable -':59, 'Theater Option 1':60, 'Theater Option 2':61,
+           'Force 1 track':62, 'Force 2 track':63, 'PO 1 Activate':65, 'PO 2 Activate':66}
 for _label, _code in [('Theater recon',26), ('Air transport',30), ('Sea transport',32),
                       ('Rail transport',34), ('Rail repair',39), ('Rail damage',41),
                       ('Supply radius',43), ('Pestilence',68)]:
@@ -225,6 +229,10 @@ def icon(u, prefix=''):
 def write_events(b, root, dims):
     events = dict(rows(unique(root, 'EVENTS'), 'EVENT', 10000))
     require(set(events) == set(range(1, len(events)+1)), 'Sparse event IDs require separate handling')
+    # Options and Activate effects point to zero-based slots. CONTINGENCY is one-based.
+    entries = set()
+    watched = {(int(f.get('ID'))-1)*10000 + int(u.get('ID'))-1
+               for f in root.findall('OOB/FORCE') for u in f.findall('FORMATION/UNIT')}
     put(b, 66020, len(events))
     for j, e in events.items():
         allowed(e, 'ID TRIGGER EFFECT VALUE TURN CONTINGENCY CHANCE VARIABLE X Y NEWS')
@@ -235,20 +243,33 @@ def write_events(b, root, dims):
         if effect in (62,63):
             number(value,0,4)
         link = number(e.get('CONTINGENCY', '10001'), 1, 10001)-1
-        if trigger == 6:
-            require(link+1 in events and link+1!=j, 'Missing or self-referential event contingency')
+        if trigger in (6,7):
+            require(link+1 in events, 'Missing event contingency')
+        if trigger == 15:
+            require(value in watched and effect == 11, 'Invalid unit monitor')
+        if trigger == 14:
+            require(effect == 11 and value >= 0, 'Use a news relay for variable thresholds')
+        if effect in (15,16):
+            number(value,0,99)
         if trigger in (1,2):
             # Editor omits zero coordinates. Require at least one explicit value in new input.
             require('X' in e.attrib or 'Y' in e.attrib, 'Occupation needs a location')
-        if effect == 23:
-            require(value+1 in events, 'Missing activation target')
+        if effect in (60,61):
+            require(e.get('NEWS','').strip(), 'Empty theater option')
+        if effect in (23,24,60,61,65,66) and not (effect in (60,61) and value == 9999):
+            require(value+1 in events and value+1 != j, 'Missing or recursive event target')
+            if effect != 24:
+                entries.add(value+1)
         x, y = coord((e.get('X',0),e.get('Y',0)), dims)
         put(b, off, trigger, x, y, value, link, number(e.get('TURN',0),0,1999),
             number(e.get('CHANCE',100),0,100), int(e.get('VARIABLE',0)), 4, effect)
         name(b, off+48, 78, e.get('NEWS',''))
     for j in events:
         seen=set()
-        while events[j].get('TRIGGER')=='Event activated':
+        while events[j].get('TRIGGER') in ('Event activated','Event cancelled'):
+            if (j in entries and events[j].get('TRIGGER') == 'Event activated'
+                    and int(events[j].get('CONTINGENCY')) == j):
+                break
             require(j not in seen,'Cyclic event contingency')
             seen.add(j)
             j=int(events[j].get('CONTINGENCY'))
@@ -504,10 +525,14 @@ def audit_links(b,dims):
     return len(deployed),len(pending)
 
 
-def build(base, root, bindings=None, scale=None, title=None, *, gun_pack=None):
+def build(base, root, bindings=None, scale=None, title=None, *, gun_pack=None, variants=None):
     require(root.tag=='GAME','Expected GAME')
     m = unique(root,'MAP')
     b,dims = base_image(base,m)
+    if variants is not None:
+        from .sce_variants import install
+        require(len(root)>1 and gun_pack is None, 'Use one equipment pack for a full scenario')
+        install(b, *variants)
     if gun_pack is not None:
         from .sce_guns import gun_variants
         require(len(root)>1, 'Gun variants need a scenario')

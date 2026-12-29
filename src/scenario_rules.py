@@ -125,15 +125,21 @@ def check_engineer_icons(primary, secondary, *, major_ferry=False, hq_engineers=
         raise ValueError('Use Ferry Engineer for major ferry units')
 
 
-def check_supply_map(doc, points):
+def check_supply_map(doc, points, *, shared_ports=()):
     """Verify the preview against the GAM. Require an explicit strength in new designs."""
     cells = {n.get('loc'): sce.cell(n) for n in doc.findall('MAP/CELL')}
+    shared_ports = set(shared_ports)
+    for x,y in shared_ports:
+        row = cells.get(f'{x},{y}')
+        if (row is None or not row[38] & 1 or row[38] & 16 or row[41] or row[10] or row[11]
+                or row[39] not in (0,1) or any((s,x,y) not in points for s in (1,2))):
+            raise ValueError('Shared supply requires both sides at a playable land port')
     seen = set()
     for s, f in enumerate(sce.sides(doc,'SUPPLIES'),1):
         for _, p in sce.rows(f,'NODE',499):
             x,y,value = (int(p.get(k)) for k in ('x','y','supply'))
             row = cells.get(f'{x},{y}')
-            if row is None or row[39] != s-1 or not 1 <= value <= 250 or (s,x,y) in seen:
+            if row is None or (row[39] != s-1 and (x,y) not in shared_ports) or not 1 <= value <= 250 or (s,x,y) in seen:
                 raise ValueError('Invalid supply point or controller')
             if points.get((s,x,y)) != value:
                 raise ValueError('Preview supply mismatch')

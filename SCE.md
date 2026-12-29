@@ -35,7 +35,20 @@ $base = 'out/Lab1224/Event Lab L.sce'
 - 用 ICON、COLOR、SIZE、EXPERIENCE、CHARACTERISTICS、PROFICIENCY、READINESS、SUPPLY、REPLACEMENTPRIORITY 等填写算子。多义图标须给 ICONID，副图标同理。图标名和编号见 src/sce_icons.py。经验与特征最低位必须吻合，其他特征位按输入保留。新算子的若干运行时数据按实验导入值初始化，尚待实测。
 - 地图部署使用 X、Y。同格算子有 NEXT 时必须构成覆盖全格的单向链，没有 NEXT 时按编号排列。不得双方同格。STATUS 1 用 ENTRY 指定回合，STATUS 2 指定有效事件 ID，入口用 GOINGTOX、GOINGTOY。初始增援不参加地图堆叠。
 - EQUIPMENT 的 ID 是算子内行号 1 至 24。装备按底稿内嵌表的名称核对，NUMBER 不超过 MAX，保留 DAMAGE。遇同名项用 --bindings 文件显式指定。例 `{"1/3/2": 634}` 表示第 1 方第 3 算子第 2 行使用内嵌 ITEM_634，仍须同名。无匹配、歧义、重复装备和未消费的绑定均报错。REPLACEMENTS 的 ID 为 ITEM 编号加 1。库存和生产率来自输入，不做数量推算。
-- 支持 Turn、Event activated、1 occupies、2 occupies 和 src/sce.py 所列效果。两条 Force track 效果使用 62、63，VALUE 为 0–4，界面显示 1–5。CONTINGENCY 是 GAM 一基编号，二进制写入时减一。事件 ID 必须连续，初态 4 仅限该实验子集。正式历史剧本不可批量强制改为 4。特殊初态、复杂变量和其余事件应另行对照。
+- 时间、占领、事件激活与取消、单位损毁、变量值及核武器使用触发的编号见 src/sce.py。新设计支持选项、PO 激活、撤销、变量增减、核授权与五轨切换。在本机验证过的 151 空壳中新建事件用初态 4。不得据此修改已有剧本的特殊初态。二进制结构测试、编辑器回读和游戏实际触发须分开记录。
+
+### 事件入口和增援
+
+- 事件 ID、CONTINGENCY 与条件入场 ENTRY 使用一基编号。Activate event、Cancel event、PO Activate、添加 Theater Option 的 VALUE 指向零基事件槽。用同阵营、完全相同的按钮文字和 VALUE 9999 撤销选项。PO 行为需要单独实机验证。
+- 仅允许有显式外部入口的 Event activated 自指节点。Activate event 可以反复激活目标。多个条件汇合时，将目标设为无副作用的中转节点，再用单次子事件发分、发放增援或显示选项。区分概率判定失败与显式 Cancel event，后者不触发 Event cancelled。
+- Unit destroyed 使用零基全局单位槽，第二方偏移 10000。按手册，解散计入，撤出不计，拆分单位全部被消灭才计入。先接 News only 再执行变量操作。全局事件变量由一条计数规则独占，测试同一回合跨过阈值的情况。禁止用净胜分替代伤亡罚分。用户改变条件后需同步更新简报、离线推演和计数范围。
+- 事件延迟与战场选项的处理时点分开计算。包含早期、末回合、未选择、重复触发和对方先用等对照。双方互斥的一次性奖励分别验证，不将获得授权视为已经使用。
+
+### 共用港、投送和专用装备
+
+- check_supply_map 默认要求补给点在己方。只对显式提供的 shared_ports 坐标允许两方同时设点，必须是可用陆地港口、两方都有记录，逐侧核对数值和控制权。单独测试失港和夺回。逐方审阅铁路、海运和空运三项能力。
+- 保留空降单位的有机装备。整师超重或部分装备不可空运时，列出全编制重量、上限和不可投送项，注明分批及部分投送条件。
+- 新增装备可将匹配的 EQP 数据库和显式变体表通过 sce.build 的 variants 参数传入。仅写空槽，指定已有母型，保留类别标志、图标与 AP 缓存。允许的数值字段见 src/sce_variants.py。通用变体与 gun_pack 分开使用。检查所有未改槽、补充池、武器名称和落盘后重新构建的字节一致性。
 
 ## 玩家文字与简介插图
 
